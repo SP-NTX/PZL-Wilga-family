@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <name>wilga-outside</name><layout>vbox</layout><resizable>false</resizable><modal>false</modal>
+  <group><layout>hbox</layout><empty><stretch>true</stretch></empty><text><label>Outside work, the aircraft stands</label></text><empty><stretch>true</stretch></empty></group>
+  <hrule/>
+  <group><layout>table</layout><default-padding>4</default-padding>
+    <button><row>0</row><col>0</col><legend>Sweep frost</legend><binding><command>nasal</command><script>outside.acts.sweep();</script></binding></button>
+    <button><row>0</row><col>1</col><legend>Drain left tank</legend><binding><command>nasal</command><script>outside.acts.drainLeft();</script></binding></button>
+    <button><row>1</row><col>0</col><legend>Drain right tank</legend><binding><command>nasal</command><script>outside.acts.drainRight();</script></binding></button>
+    <button><row>1</row><col>1</col><legend>Drain fuel filter</legend><binding><command>nasal</command><script>outside.acts.drainFilter();</script></binding></button>
+    <button><row>2</row><col>0</col><legend>Left tank +20 l</legend><binding><command>nasal</command><script>outside.acts.fuelLeft();</script></binding></button>
+    <button><row>2</row><col>1</col><legend>Right tank +20 l</legend><binding><command>nasal</command><script>outside.acts.fuelRight();</script></binding></button>
+    <button><row>3</row><col>0</col><legend>Drain air bottles</legend><binding><command>nasal</command><script>outside.acts.drainAir();</script></binding></button>
+    <button><row>3</row><col>1</col><legend>Oil</legend><binding><command>nasal</command><script>outside.acts.oil();</script></binding></button>
+    <button><row>4</row><col>0</col><legend>Ground battery</legend><binding><command>nasal</command><script>outside.acts.battery();</script></binding></button>
+    <button><row>4</row><col>1</col><legend>Warm air</legend><binding><command>nasal</command><script>outside.acts.heater();</script></binding></button>
+  </group>
+  <hrule/>
+  <group><layout>vbox</layout><default-padding>4</default-padding>
+    <checkbox><halign>left</halign><label>Hard landings, too much speed or too many g break something</label><property>/controls/ground/damage</property><live>true</live><binding><command>dialog-apply</command></binding></checkbox>
+  </group>
+  <group><layout>hbox</layout><default-padding>6</default-padding>
+    <button><legend>Ready for flight</legend><binding><command>nasal</command><script>outside.ready();</script></binding></button>
+    <button><legend>Repair all</legend><binding><command>nasal</command><script>outside.repair();</script></binding></button>
+    <button><legend>Close</legend><default>true</default><key>Esc</key><binding><command>dialog-close</command></binding></button>
+  </group>
+</PropertyList>

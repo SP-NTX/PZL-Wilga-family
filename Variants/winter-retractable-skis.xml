@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <name>Winter, retractable skis and silencers</name>
+  <sort type="int">31</sort>
+  <livery>SP-EBK</livery>
+  <options>
+    <skis-retractable type="bool">true</skis-retractable>
+    <silencers type="bool">true</silencers>
+  </options>
+</PropertyList>

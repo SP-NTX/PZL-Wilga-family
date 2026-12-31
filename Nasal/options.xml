@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+ <options><dual-controls type="bool">true</dual-controls><door-right type="bool">true</door-right><rear-seats type="bool">true</rear-seats><tow-hook type="bool">true</tow-hook><mirror type="bool">true</mirror><radio type="bool">true</radio><extinguisher type="bool">true</extinguisher><headset type="bool">true</headset><sun-visors type="bool">true</sun-visors><net-shelf type="bool">true</net-shelf><curtain type="bool">true</curtain><silencers type="bool">false</silencers><parachute-step type="bool">false</parachute-step><parachute-belt type="bool">false</parachute-belt><seat-turned type="bool">false</seat-turned><skis-fixed type="bool">false</skis-fixed><skis-retractable type="bool">false</skis-retractable><skis-down type="bool">false</skis-down></options>
+ <panel><asi type="string">asi_pl</asi><alt type="string">alt_pl</alt><gyro type="string">gpk</gyro><horizon type="string">agk_black</horizon><nav type="string">blank</nav><vsi type="string">vsi_pl</vsi><clock type="string">clock</clock><carb type="string">tue_50</carb><triple type="string">emi_mpa</triple><cht type="string">tct</cht><man type="string">ei</man><tach type="string">tach</tach></panel>
+ <gauges><asi_pl type="string">Polish</asi_pl><asi_ru type="string">Russian</asi_ru><alt_pl type="string">Polish</alt_pl><alt_ru type="string">Russian</alt_ru><gpk type="string">GPK, half dial</gpk><gb1 type="string">GB-1, gyro-magnetic</gb1><agk_black type="string">AGK-47, black card</agk_black><agk_blue type="string">AGK-47, blue card</agk_blue><agk_ru type="string">AGK-47, Russian</agk_ru><blank type="string">Empty, blanking plate</blank><turn type="string">Turn indicator</turn><ark9 type="string">ARK-9 radio compass</ark9><vsi_pl type="string">Polish</vsi_pl><vsi_ru type="string">Russian</vsi_ru><clock type="string">AChS-1</clock><tue_50 type="string">Scale from -50</tue_50><tue_x10 type="string">Scale x 10</tue_x10><tue_ru type="string">Russian</tue_ru><emi_mpa type="string">EMI, MPa</emi_mpa><emi_kg type="string">EMI, kG/cm2</emi_kg><emi_ru type="string">EMI, Russian</emi_ru><tct type="string">Polish</tct><tct_ru type="string">Russian</tct_ru><ei type="string">Polish</ei><ei_ru type="string">Russian</ei_ru><tach type="string">Polish</tach><tach_ru type="string">Russian</tach_ru></gauges>
+ <slot><name>asi</name><gauge>asi_pl</gauge><gauge>asi_ru</gauge></slot>
+ <slot><name>alt</name><gauge>alt_pl</gauge><gauge>alt_ru</gauge></slot>
+ <slot><name>gyro</name><gauge>gpk</gauge><gauge>gb1</gauge></slot>
+ <slot><name>horizon</name><gauge>agk_black</gauge><gauge>agk_blue</gauge><gauge>agk_ru</gauge></slot>
+ <slot><name>nav</name><gauge>blank</gauge><gauge>turn</gauge><gauge>ark9</gauge></slot>
+ <slot><name>vsi</name><gauge>vsi_pl</gauge><gauge>vsi_ru</gauge></slot>
+ <slot><name>clock</name><gauge>clock</gauge></slot>
+ <slot><name>carb</name><gauge>tue_50</gauge><gauge>tue_x10</gauge><gauge>tue_ru</gauge></slot>
+ <slot><name>triple</name><gauge>emi_mpa</gauge><gauge>emi_kg</gauge><gauge>emi_ru</gauge></slot>
+ <slot><name>cht</name><gauge>tct</gauge><gauge>tct_ru</gauge></slot>
+ <slot><name>man</name><gauge>ei</gauge><gauge>ei_ru</gauge></slot>
+ <slot><name>tach</name><gauge>tach</gauge><gauge>tach_ru</gauge></slot>
+</PropertyList>

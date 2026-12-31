@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <name>Winter, skis</name>
+  <sort type="int">30</sort>
+  <livery>SP-EBK</livery>
+  <options>
+    <skis-fixed type="bool">true</skis-fixed>
+  </options>
+</PropertyList>

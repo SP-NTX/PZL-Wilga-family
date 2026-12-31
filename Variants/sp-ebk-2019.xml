@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <name>SP-EBK, 2019, single controls</name>
+  <sort type="int">2</sort>
+  <livery>SP-EBK</livery>
+  <options>
+    <dual-controls type="bool">false</dual-controls>
+  </options>
+</PropertyList>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <name>With silencers</name>
+  <sort type="int">25</sort>
+  <livery>SP-EBK</livery>
+  <options>
+    <silencers type="bool">true</silencers>
+  </options>
+</PropertyList>

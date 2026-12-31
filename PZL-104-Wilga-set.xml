@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList include="Models/wilga-rest.xml">
+  <sim>
+    <description>PZL-104 Wilga 35A</description>
+    <long-description>The PZL-104 Wilga 35A is a Polish four-seat utility aircraft used for glider towing, parachuting and flying club work. It has a 260 hp AI-14RA radial engine with compressed-air start, a constant-speed propeller, and slats and large flaps for short grass fields. The flight model is based on the aircraft's flight manual. The simulation includes nine individual cylinders, carburettor icing, engine wear, eight faults to practise, eleven checklists, and several variants, including parachuting and skis.</long-description>
+    <author>SP-NTX, POLSKY1, ADAMEQ11, FlightGear Polska Contributors</author>
+    <authors><author><name>SP-NTX</name></author><author><name>POLSKY1</name></author><author><name>ADAMEQ11</name></author><author><name>FlightGear Polska Contributors</name></author></authors>
+    <previews><preview n="0"><type>exterior</type><splash type="bool">true</splash><path>Splash/splash1.jpg</path></preview><preview n="1"><type>exterior</type><splash type="bool">true</splash><path>Splash/splash2.jpg</path></preview><preview n="2"><type>exterior</type><splash type="bool">true</splash><path>Splash/splash3.jpg</path></preview><preview n="3"><type>exterior</type><splash type="bool">true</splash><path>Splash/splash4.jpg</path></preview></previews>
+    <aircraft-version>0.14</aircraft-version>
+    <flight-model>jsb</flight-model>
+    <aero>PZL-104-Wilga</aero>
+    <minimum-fg-version>2024.1.8</minimum-fg-version>
+    <rating><FDM type="int">4</FDM><systems type="int">5</systems><cockpit type="int">5</cockpit><model type="int">4</model></rating>
+    <model n="0"><path>Aircraft/PZL-104-Wilga/Models/wilga-all.xml</path><wilga><cabin-heat type="double">0</cabin-heat><red-handle type="double">0</red-handle><visor-p type="double">0</visor-p><visor-s type="double">0</visor-s><skis-down type="double">0</skis-down></wilga><map><default_exit><x-offset-m type="float">2.9</x-offset-m><y-offset-m type="float">-1.5</y-offset-m></default_exit></map></model>
+    <systems>
+      <path>Aircraft/PZL-104-Wilga/Systems/systems.xml</path>
+      <electrical><path></path></electrical>
+      <property-rule n="100"><name>wilga-gauges</name><path>Aircraft/PZL-104-Wilga/Systems/wilga-gauges.xml</path></property-rule>
+      <property-rule n="101"><name>wilga-sound-levels</name><path>Aircraft/PZL-104-Wilga/Systems/wilga-sound-levels.xml</path></property-rule>
+      <property-rule n="102"><name>wilga-glass-rain</name><path>Aircraft/PZL-104-Wilga/Systems/wilga-glass-rain.xml</path></property-rule>
+    </systems>
+    <rendering><hdr-lite>
+      <exhaust><point n="0"><x-m type="double">1.2</x-m><y-m type="double">-0.33</y-m><z-m type="double">-0.63</z-m></point></exhaust>
+      <canopy><rain-source type="string">hdr-lite</rain-source></canopy>
+    </hdr-lite></rendering>
+    <sound><path>Aircraft/PZL-104-Wilga/Sounds/wilga-sound.xml</path></sound>
+    <instrumentation><path>Aircraft/PZL-104-Wilga/Systems/instrumentation.xml</path></instrumentation>
+    <chase-distance-m type="double">-30</chase-distance-m>
+    <view n="0">
+      <internal type="bool">true</internal>
+      <config>
+        <x-offset-m type="double">-0.27</x-offset-m><y-offset-m type="double">0.74</y-offset-m><z-offset-m type="double">2.42</z-offset-m>
+        <pitch-offset-deg type="double">-15</pitch-offset-deg><default-field-of-view-deg type="double">75</default-field-of-view-deg>
+      </config>
+    </view>
+    <view n="1"><config><target-z-offset-m type="double">2.5</target-z-offset-m><default-field-of-view-deg type="double">32</default-field-of-view-deg></config></view>
+    <view n="2"><config><target-z-offset-m type="double">2.5</target-z-offset-m><default-field-of-view-deg type="double">32</default-field-of-view-deg></config></view>
+    <view n="3"><config><target-z-offset-m type="double">2.5</target-z-offset-m><default-field-of-view-deg type="double">32</default-field-of-view-deg></config></view>
+    <view n="5"><config><target-z-offset-m type="double">2.5</target-z-offset-m><default-field-of-view-deg type="double">32</default-field-of-view-deg></config></view>
+    <view n="6"><config><target-z-offset-m type="double">2.5</target-z-offset-m><default-field-of-view-deg type="double">32</default-field-of-view-deg></config></view>
+    <flaps><setting>0</setting><setting>0.4773</setting><setting>1</setting></flaps>
+    <checklists include="checklists.xml"/>
+    <menubar><default><menu n="100"><label>Wilga</label><enabled type="bool">true</enabled>
+      <item><label>Start the engine (automatic)</label><binding><command>nasal</command><script>acconfig.autostart();</script></binding></item>
+      <item><label>Stop the engine, all switches off</label><binding><command>nasal</command><script>acconfig.shutdown();</script></binding></item>
+      <item><label>Engine, from outside: propeller by hand, plugs, repair</label><binding><command>dialog-show</command><dialog-name>wilga-engine-care</dialog-name></binding></item>
+      <item><label>Get out and walk, or get in</label><binding><command>nasal</command><script>outside.walker();</script></binding></item>
+      <item><label>Outside work: fuel, oil, drains</label><binding><command>dialog-show</command><dialog-name>wilga-outside</dialog-name></binding></item>
+      <item><label>Airframe, load and balance</label><binding><command>nasal</command><script>airframe.dialog.toggle();</script></binding></item>
+      <item><label>Faults to practise</label><binding><command>dialog-show</command><dialog-name>wilga-failures</dialog-name></binding></item>
+      <item><label>Paint, instruments, equipment</label><binding><command>nasal</command><script>wilga.dialog.toggle();</script></binding></item>
+    </menu></default></menubar>
+    <help><title>PZL-104 Wilga 35A</title>
+      <line>Start: menu Wilga, or by hand with the checklist (menu Aircraft, Checklists)</line>
+      <line>Cockpit: left button or wheel up = more, on. Middle button or wheel down = less, off</line>
+      <key><name>s</name><desc>Engine start button, hold</desc></key>
+      <key><name>{ }</name><desc>Magnetos: 0, 1, 2, 1+2</desc></key>
+      <key><name>i</name><desc>Primer: hold = pull out, let go = push in</desc></key>
+      <key><name>n N</name><desc>Propeller lever back, forward</desc></key>
+      <key><name>m M</name><desc>Mixture lean, rich</desc></key>
+      <key><name>[ ]</name><desc>Flaps 0, 21, 44</desc></key>
+      <key><name>d D</name><desc>Left door, right door</desc></key>
+      <key><name>o</name><desc>Get out and walk (w a s d), get in at a door</desc></key>
+      <key><name>e</name><desc>Inside: wipe the windows. Outside: work at the nearest place</desc></key>
+      <line>Take-off: flaps 21, full throttle, 95 km/h. Climb 115, approach 120, touch down at 95 (flaps 44)</line></help>
+  </sim>
+  <input><keyboard>
+    <key n="105"><name>i</name><desc>Primer</desc><repeatable type="bool">false</repeatable>
+      <binding><command>property-assign</command><property>/controls/fuel/primer</property><value type="double">1</value></binding>
+      <mod-up><binding><command>property-assign</command><property>/controls/fuel/primer</property><value type="double">0</value></binding></mod-up></key>
+    <key n="100"><name>d</name><desc>Left door; walker: to the right</desc><binding n="10"><condition><not><or><equals><property>/sim/current-view/name</property><value>Walk View</value></equals><equals><property>/sim/current-view/name</property><value>Walker Orbit View</value></equals></or></not></condition><command>nasal</command><script>acconfig.door("p")</script></binding></key>
+    <key n="68"><name>D</name><desc>Right door; walker: to the right</desc><binding n="10"><condition><not><or><equals><property>/sim/current-view/name</property><value>Walk View</value></equals><equals><property>/sim/current-view/name</property><value>Walker Orbit View</value></equals></or></not></condition><command>nasal</command><script>acconfig.door("s")</script></binding></key>
+    <key n="101"><name>e</name><desc>Inside: wipe the windows. Walker: work at the nearest place</desc><binding><command>nasal</command><script>outside.key()</script></binding></key>
+    <key n="111"><name>o</name><desc>Get out and walk, get in</desc><binding><command>nasal</command><script>outside.walker()</script></binding></key>
+  </keyboard></input>
+  <instrumentation>
+    <attitude-indicator><spin type="double">0</spin><gyro><spin-up-sec type="double">300</spin-up-sec></gyro></attitude-indicator>
+    <heading-indicator><spin type="double">0</spin><gyro><spin-up-sec type="double">90</spin-up-sec></gyro></heading-indicator>
+  </instrumentation>
+  <controls>
+    <lighting><beacon type="double">0</beacon><nav-lights type="double">0</nav-lights><landing-lights type="double">0</landing-lights></lighting><anti-ice><pitot-heat type="double">0</pitot-heat></anti-ice>
+    <gear><brake-parking type="double">1</brake-parking><brake-left type="double">0</brake-left><brake-right type="double">0</brake-right></gear>
+    <flight><flaps type="double">0</flaps><elevator-trim type="double">0</elevator-trim><auto-coordination type="bool">false</auto-coordination></flight>
+    <engines><engine n="0"><throttle type="double">0</throttle><mixture type="double">1</mixture><propeller-pitch type="double">1</propeller-pitch><magnetos type="int">0</magnetos></engine></engines>
+    <engine>
+      <carb-heat type="double">0</carb-heat><cowl-shutters type="double">0.5</cowl-shutters><oil-shutter type="double">0.5</oil-shutter><humidity-pct type="double">50</humidity-pct>
+      <hand-turn type="double">0</hand-turn><drain type="double">0</drain><repair type="double">0</repair><extinguisher type="double">0</extinguisher><preheat type="double">0</preheat><oil-left type="double">0.45</oil-left><upper-shutters type="double">0</upper-shutters><oil-gathered type="double">0.45</oil-gathered><warm-until type="double">0</warm-until><damage type="double">1</damage>
+    </engine>
+    <fuel><cock type="double">0</cock><primer type="double">0</primer></fuel>
+    <clock><stopwatch type="double">0</stopwatch></clock>
+    <ground>
+      <chocks type="double">0</chocks><ropes type="double">0</ropes><clamps type="double">0</clamps><chock-left type="double">0</chock-left><chock-right type="double">0</chock-right><rope-left type="double">0</rope-left><rope-right type="double">0</rope-right><rope-tail type="double">0</rope-tail><clamp-left type="double">0</clamp-left><clamp-right type="double">0</clamp-right><clamp-elevator type="double">0</clamp-elevator><clamp-rudder type="double">0</clamp-rudder><pitot-cover type="double">0</pitot-cover><canvas type="double">0</canvas><drain-left type="double">0</drain-left><drain-right type="double">0</drain-right><drain-filter type="double">0</drain-filter><drain-air type="double">0</drain-air><sweep type="double">0</sweep><wipe type="double">0</wipe><repair type="double">0</repair><frosted type="double">0</frosted><refuelled type="double">0</refuelled><water-left-l type="double">0</water-left-l><water-right-l type="double">0</water-right-l><air-water-l type="double">0</air-water-l><damage type="double">1</damage>
+    </ground>
+    <senses><eye type="bool" userarchive="y">true</eye><sight type="bool" userarchive="y">true</sight></senses>
+    <tow><gliders type="double">0</gliders><hook-up type="double">0</hook-up></tow>
+    <start><button type="double">0</button><air-valve type="double">0</air-valve><switch type="double">0</switch><hand-valve type="double">0</hand-valve><bottle-kgcm2 type="double">42</bottle-kgcm2></start>
+    <electric><battery-switch type="double">0</battery-switch><battery-charge type="double">0.95</battery-charge><engine><generator type="double">0</generator></engine><external type="double">0</external></electric>
+    <failures><engine type="double">0</engine><oil-pressure type="double">0</oil-pressure><fuel-pump type="double">0</fuel-pump><generator type="double">0</generator><magneto-left type="double">0</magneto-left><spark-plugs type="double">0</spark-plugs><cylinder type="double">0</cylinder><oil-leak type="double">0</oil-leak></failures>
+    <load>
+      <front-left-kg type="double">77.5</front-left-kg>
+      <front-right-kg type="double">0</front-right-kg>
+      <rear-left-kg type="double">0</rear-left-kg>
+      <rear-right-kg type="double">0</rear-right-kg>
+      <baggage-kg type="double">0</baggage-kg>
+      <pocket-kg type="double">0</pocket-kg>
+      <oil-kg type="double">12</oil-kg>
+    </load>
+    <equipment>
+      <dual-controls type="bool">true</dual-controls>
+      <silencers type="bool">false</silencers>
+      <skis-fixed type="bool">false</skis-fixed>
+      <skis-retractable type="bool">false</skis-retractable>
+      <gb-1 type="bool">false</gb-1>
+      <ark-9 type="bool">false</ark-9>
+      <rs-6102 type="bool">true</rs-6102>
+      <arl-1601 type="bool">false</arl-1601>
+      <kr-85 type="bool">false</kr-85>
+      <ky-195b type="bool">false</ky-195b>
+      <r-860 type="bool">false</r-860>
+    </equipment>
+  </controls>
+  <systems>
+    <acconfig>
+      <panel-state type="string">loading</panel-state>
+      <autoconfig-running type="bool">false</autoconfig-running>
+      <error-active type="bool">false</error-active>
+      <error-reason type="string"></error-reason>
+      <variant type="string">Wilga 35A</variant>
+    </acconfig>
+    <core>
+      <init-count type="int">0</init-count>
+      <wow-any type="bool">false</wow-any>
+      <wow-all type="bool">false</wow-all>
+      <weight-kg type="double">0</weight-kg>
+      <cg-pct-mac type="double">0</cg-pct-mac>
+    </core>
+    <airframe>
+      <key type="string" userarchive="y">before-1981</key>
+      <name type="string"></name>
+      <empty-kg type="double">930</empty-kg>
+      <empty-kgm type="double">390.6</empty-kgm>
+      <max-kg type="double">1300</max-kg>
+      <fuel-limit-l type="double">195</fuel-limit-l>
+    </airframe>
+    <load>
+      <equipment-kg type="double">0</equipment-kg>
+      <equipment-kgm type="double">0</equipment-kgm>
+      <skis-kg type="double">0</skis-kg>
+      <skis-kgm type="double">0</skis-kgm>
+      <over-kg type="double">0</over-kg>
+      <within-limits type="bool">true</within-limits>
+    </load>
+    <engine>
+      <running type="double">0</running>
+      <rpm type="double">0</rpm>
+      <map-mmhg type="double">0</map-mmhg>
+      <power-hp type="double">0</power-hp>
+      <fuel-lph type="double">0</fuel-lph>
+      <outside-degc type="double">0</outside-degc>
+      <carb-air-degc type="double">0</carb-air-degc>
+      <ice type="double">0</ice>
+      <cht type="double">0</cht>
+      <cht-degc type="double">0</cht-degc>
+      <oil-degc type="double">0</oil-degc>
+      <oil-press-kgcm2 type="double">0</oil-press-kgcm2>
+      <oil-out-degc type="double">0</oil-out-degc><oil-kg type="double">0</oil-kg><hub-degc type="double">0</hub-degc><combustion type="double">0</combustion><shake type="double">0</shake><backfire type="double">0</backfire><smoke type="double">0</smoke><knock type="double">0</knock><fire type="double">0</fire><wear type="double">0</wear>
+      <cht-1 type="double">0</cht-1><cht-2 type="double">0</cht-2><cht-3 type="double">0</cht-3><cht-4 type="double">0</cht-4><cht-5 type="double">0</cht-5><cht-6 type="double">0</cht-6><cht-7 type="double">0</cht-7><cht-8 type="double">0</cht-8><cht-9 type="double">0</cht-9>
+    </engine>
+    <cylinders><gathered type="double">0</gathered><liquid type="double">0</liquid><locked type="double">0</locked><seized type="double">0</seized></cylinders>
+    <fuel><pressure-kgcm2 type="double">0</pressure-kgcm2></fuel>
+    <air><starting type="double">0</starting><pressure-kgcm2 type="double">42</pressure-kgcm2></air>
+    <electrics><generator-on type="double">0</generator-on><volts type="double">0</volts><charge type="double">0</charge><amps type="double">0</amps><consumers-amps type="double">0</consumers-amps></electrics>
+    <controls><flap-deg type="double">0</flap-deg><aileron-left-deg type="double">0</aileron-left-deg><aileron-right-deg type="double">0</aileron-right-deg><tab-deg type="double">0</tab-deg><elevator-deg type="double">0</elevator-deg><rudder-deg type="double">0</rudder-deg></controls>
+    <tow><attached type="double">0</attached><pull-n type="double">0</pull-n></tow>
+    <lights><phase type="double">0</phase><nav type="double">0</nav><landing type="double">0</landing><cabin type="double">0</cabin><ceiling type="double">0</ceiling><panel type="double">0</panel><cabin-glow type="double">0</cabin-glow><panel-glow type="double">0</panel-glow><dial-red type="double">0</dial-red><dial-green type="double">0</dial-green><dial-blue type="double">0</dial-blue></lights>
+    <pitot><total-pressure-inhg type="double">0</total-pressure-inhg></pitot><static><pressure-inhg type="double">0</pressure-inhg></static>
+    <outside><jar-left type="double">0</jar-left><jar-right type="double">0</jar-right><jar-filter type="double">0</jar-filter><jar-water type="double">0</jar-water><in-cloud type="double">0</in-cloud><rain type="double">0</rain><snow type="double">0</snow><near type="string"></near></outside>
+    <ground><standing type="double">0</standing></ground>
+    <ice><wing-mm type="double">0</wing-mm><frost-norm type="double">0</frost-norm><lift-loss type="double">0</lift-loss><pitot-norm type="double">0</pitot-norm><line-inhg type="double">0</line-inhg></ice>
+    <water><left-l type="double">0</left-l><right-l type="double">0</right-l><filter-l type="double">0</filter-l><share type="double">0</share><blocked type="double">0</blocked><air-l type="double">0</air-l><air-frozen type="double">0</air-frozen></water>
+    <cabin><temp-degc type="double">15</temp-degc><fog-norm type="double">0</fog-norm><frost-norm type="double">0</frost-norm></cabin>
+    <damage><load-g type="double">0</load-g><sink-ms type="double">0</sink-ms><strain type="double">0</strain><shake type="double">0</shake><leg-left type="double">0</leg-left><leg-right type="double">0</leg-right><leg-tail type="double">0</leg-tail><propeller type="double">0</propeller><wing type="double">0</wing><flaps type="double">0</flaps><controls type="double">0</controls><crashed type="double">0</crashed><any type="double">0</any></damage>
+    <stall><buffet type="double">0</buffet></stall>
+    <senses><g type="double">1</g><eye-x-mm type="double">0</eye-x-mm><eye-y-mm type="double">0</eye-y-mm><eye-z-mm type="double">0</eye-z-mm><tunnel type="double">0</tunnel><black type="double">0</black><red type="double">0</red></senses>
+    <sound><touch-level type="double">0</touch-level><out-wind type="double">0</out-wind><in-wind type="double">0</in-wind><pitch-wind type="double">1</pitch-wind><in-roll type="double">0</in-roll><pitch-roll type="double">1</pitch-roll><in-buffet type="double">0</in-buffet><in-gyro type="double">0</in-gyro><pitch-gyro type="double">1</pitch-gyro><out-air type="double">0</out-air><in-air type="double">0</in-air><pitch-air type="double">1</pitch-air><event-click type="double">0</event-click><event-lever type="double">0</event-lever><event-primer type="double">0</event-primer><event-door type="double">0</event-door><event-touch type="double">0</event-touch><event-bang type="double">0</event-bang><event-cooling type="double">0</event-cooling><miss type="double">0</miss><pitch-miss type="double">1</pitch-miss><in-rain type="double">0</in-rain><event-crash type="double">0</event-crash><event-crunch type="double">0</event-crunch><event-step type="double">0</event-step><event-wood type="double">0</event-wood><event-cloth type="double">0</event-cloth>
+      <in-exhaust-600 type="double">0</in-exhaust-600><pitch-in-exhaust-600 type="double">1</pitch-in-exhaust-600><in-propeller-600 type="double">0</in-propeller-600><pitch-in-propeller-600 type="double">1</pitch-in-propeller-600><in-exhaust-1100 type="double">0</in-exhaust-1100><pitch-in-exhaust-1100 type="double">1</pitch-in-exhaust-1100><in-propeller-1100 type="double">0</in-propeller-1100><pitch-in-propeller-1100 type="double">1</pitch-in-propeller-1100><in-exhaust-1500 type="double">0</in-exhaust-1500><pitch-in-exhaust-1500 type="double">1</pitch-in-exhaust-1500><in-propeller-1500 type="double">0</in-propeller-1500><pitch-in-propeller-1500 type="double">1</pitch-in-propeller-1500><in-exhaust-2000 type="double">0</in-exhaust-2000><pitch-in-exhaust-2000 type="double">1</pitch-in-exhaust-2000><in-propeller-2000 type="double">0</in-propeller-2000><pitch-in-propeller-2000 type="double">1</pitch-in-propeller-2000><in-exhaust-2350 type="double">0</in-exhaust-2350><pitch-in-exhaust-2350 type="double">1</pitch-in-exhaust-2350><in-propeller-2350 type="double">0</in-propeller-2350><pitch-in-propeller-2350 type="double">1</pitch-in-propeller-2350><out-exhaust-600 type="double">0</out-exhaust-600><pitch-out-exhaust-600 type="double">1</pitch-out-exhaust-600><out-propeller-600 type="double">0</out-propeller-600><pitch-out-propeller-600 type="double">1</pitch-out-propeller-600><out-exhaust-1100 type="double">0</out-exhaust-1100><pitch-out-exhaust-1100 type="double">1</pitch-out-exhaust-1100><out-propeller-1100 type="double">0</out-propeller-1100><pitch-out-propeller-1100 type="double">1</pitch-out-propeller-1100><out-exhaust-1500 type="double">0</out-exhaust-1500><pitch-out-exhaust-1500 type="double">1</pitch-out-exhaust-1500><out-propeller-1500 type="double">0</out-propeller-1500><pitch-out-propeller-1500 type="double">1</pitch-out-propeller-1500><out-exhaust-2000 type="double">0</out-exhaust-2000><pitch-out-exhaust-2000 type="double">1</pitch-out-exhaust-2000><out-propeller-2000 type="double">0</out-propeller-2000><pitch-out-propeller-2000 type="double">1</pitch-out-propeller-2000><out-exhaust-2350 type="double">0</out-exhaust-2350><pitch-out-exhaust-2350 type="double">1</pitch-out-exhaust-2350><out-propeller-2350 type="double">0</out-propeller-2350><pitch-out-propeller-2350 type="double">1</pitch-out-propeller-2350></sound>
+    <clock><flight-sec type="double">0</flight-sec><stopwatch-sec type="double">0</stopwatch-sec></clock>
+    <gyros><horizon-supply type="double">0</horizon-supply><compass-supply type="double">0</compass-supply></gyros>
+    <electrical><outputs><turn-coordinator type="double">0</turn-coordinator><adf type="double">0</adf><comm type="double">0</comm></outputs></electrical>
+    <gear>
+      <leg-left-norm type="double">0</leg-left-norm>
+      <leg-right-norm type="double">0</leg-right-norm>
+      <leg-tail-norm type="double">0</leg-tail-norm>
+      <tail-wheel-deg type="double">0</tail-wheel-deg>
+    </gear>
+  </systems>
+  <nasal>
+    <pbr_als_fix><file>Aircraft/PZL-104-Wilga/Nasal/pbr-als-fix.nas</file></pbr_als_fix>
+    <pts><file>Aircraft/PZL-104-Wilga/Nasal/property-tree-setup.nas</file></pts>
+    <acconfig><file>Aircraft/PZL-104-Wilga/Nasal/acconfig.nas</file></acconfig>
+    <airframe><file>Aircraft/PZL-104-Wilga/Nasal/airframe.nas</file></airframe>
+    <wilga><file>Aircraft/PZL-104-Wilga/Nasal/setup.nas</file></wilga>
+    <sounds><file>Aircraft/PZL-104-Wilga/Nasal/sound.nas</file></sounds>
+    <care><file>Aircraft/PZL-104-Wilga/Nasal/care.nas</file></care>
+    <spots><file>Aircraft/PZL-104-Wilga/Nasal/spots.nas</file></spots>
+    <outside><file>Aircraft/PZL-104-Wilga/Nasal/outside.nas</file></outside>
+    <senses><file>Aircraft/PZL-104-Wilga/Nasal/senses.nas</file></senses>
+    <core><file>Aircraft/PZL-104-Wilga/Nasal/core.nas</file></core>
+  </nasal>
+</PropertyList>

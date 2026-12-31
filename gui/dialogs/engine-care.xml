@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <name>wilga-engine-care</name><layout>vbox</layout><resizable>false</resizable><modal>false</modal>
+  <group><layout>hbox</layout><empty><stretch>true</stretch></empty><text><label>Engine, from outside</label></text><empty><stretch>true</stretch></empty></group>
+  <hrule/>
+  <group><layout>vbox</layout><default-padding>4</default-padding>
+    <button><legend>Turn the propeller by hand, 4 turns</legend><pref-width>330</pref-width><binding><command>nasal</command><script>care.turn(4);</script></binding></button>
+    <button><legend>10 turns, throttle open (flooded engine)</legend><pref-width>330</pref-width><binding><command>nasal</command><script>care.turn(10);</script></binding></button>
+    <button><legend>Lower plugs out, drain cylinders 4, 5, 6</legend><pref-width>330</pref-width><binding><command>nasal</command><script>care.drain();</script></binding></button>
+    <button><legend>Heat the engine (below 5 deg C)</legend><pref-width>330</pref-width><binding><command>nasal</command><script>care.preheat();</script></binding></button>
+    <button><legend>Extinguisher into the air intake</legend><pref-width>330</pref-width><binding><command>nasal</command><script>care.extinguish();</script></binding></button>
+    <button><legend>Repair the engine</legend><pref-width>330</pref-width><binding><command>nasal</command><script>care.repair();</script></binding></button>
+    <checkbox><halign>left</halign><label>Ground battery plugged in (behind the left door)</label><property>/controls/electric/external</property><live>true</live><binding><command>dialog-apply</command></binding></checkbox>
+    <checkbox><halign>left</halign><label>Upper shutters closed (below 5 deg C, on the ground only)</label><property>/controls/engine/upper-shutters</property><live>true</live><binding><command>dialog-apply</command></binding></checkbox>
+    <checkbox><halign>left</halign><label>Wrong handling damages the engine</label><property>/controls/engine/damage</property><live>true</live><binding><command>dialog-apply</command></binding></checkbox>
+  </group>
+  <hrule/>
+  <group><layout>hbox</layout><default-padding>6</default-padding>
+    <button><legend>Close</legend><default>true</default><key>Esc</key><binding><command>dialog-close</command></binding></button>
+  </group>
+</PropertyList>

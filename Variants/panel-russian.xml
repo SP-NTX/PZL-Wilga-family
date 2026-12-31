@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <name>Russian panel</name>
+  <sort type="int">11</sort>
+  <livery>SP-EBK</livery>
+  <panel>
+    <asi>asi_ru</asi>
+    <alt>alt_ru</alt>
+    <horizon>agk_ru</horizon>
+    <nav>ark9</nav>
+    <vsi>vsi_ru</vsi>
+    <carb>tue_ru</carb>
+    <triple>emi_ru</triple>
+    <cht>tct_ru</cht>
+    <man>ei_ru</man>
+    <tach>tach_ru</tach>
+  </panel>
+</PropertyList>

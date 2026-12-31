@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <name>Later Polish panel</name>
+  <sort type="int">10</sort>
+  <livery>SP-EBK</livery>
+  <panel>
+    <gyro>gb1</gyro>
+    <horizon>agk_blue</horizon>
+    <nav>turn</nav>
+    <carb>tue_x10</carb>
+    <triple>emi_kg</triple>
+  </panel>
+</PropertyList>

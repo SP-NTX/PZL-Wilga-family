@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <name>Aircraft/PZL-104-Wilga/Models/Senses/sight</name>
+  <parameters>
+    <tunnel><use>/systems/senses/tunnel</use></tunnel>
+    <black><use>/systems/senses/black</use></black>
+    <red><use>/systems/senses/red</use></red>
+  </parameters>
+  <technique n="1"><pass>
+    <lighting>false</lighting><cull-face>off</cull-face>
+    <blend><active>true</active><source>zero</source><destination>src-color</destination></blend>
+    <depth><enabled>false</enabled><write-mask>false</write-mask></depth>
+    <render-bin><bin-number>1000</bin-number><bin-name>RenderBin</bin-name></render-bin>
+    <program><vertex-shader>Aircraft/PZL-104-Wilga/Shaders/senses-sight.vert</vertex-shader><fragment-shader>Aircraft/PZL-104-Wilga/Shaders/senses-sight.frag</fragment-shader></program>
+    <uniform><name>tunnel</name><type>float</type><value><use>tunnel</use></value></uniform>
+    <uniform><name>black</name><type>float</type><value><use>black</use></value></uniform>
+    <uniform><name>red</name><type>float</type><value><use>red</use></value></uniform>
+  </pass></technique>
+</PropertyList>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <checklist><title>Walk round, before flight (RLE 34 to 38, RLS 11)</title>
+    <item><name>Snow, ice, frost</name><value>swept off wings, tail, windows</value><condition><and><less-than><property>/systems/ice/frost-norm</property><value>0.02</value></less-than><less-than><property>/systems/cabin/frost-norm</property><value>0.05</value></less-than></and></condition><binding><command>nasal</command><script>outside.acts.sweep();</script></binding></item>
+    <item><name>Left tank, 15 minutes after refuelling</name><value>DRAIN until clean, no water</value><condition><and><less-than><property>/systems/water/left-l</property><value>0.004</value></less-than></and></condition><binding><command>nasal</command><script>outside.acts.drainLeft();</script></binding></item>
+    <item><name>Right tank</name><value>DRAIN until clean</value><condition><and><less-than><property>/systems/water/right-l</property><value>0.004</value></less-than></and></condition><binding><command>nasal</command><script>outside.acts.drainRight();</script></binding></item>
+    <item><name>Fuel filter</name><value>DRAIN until clean</value><condition><and><less-than><property>/systems/water/filter-l</property><value>0.004</value></less-than></and></condition><binding><command>nasal</command><script>outside.acts.drainFilter();</script></binding></item>
+    <item><name>Air bottles</name><value>blow the water out</value><condition><and><less-than><property>/systems/water/air-l</property><value>0.003</value></less-than></and></condition><binding><command>nasal</command><script>outside.acts.drainAir();</script></binding></item>
+    <item><name>Oil</name><value>over 8 kg</value><condition><and><greater-than><property>/systems/engine/oil-kg</property><value>8</value></greater-than></and></condition><binding><command>nasal</command><script>outside.acts.oil();</script></binding></item>
+    <item><name>Legs, tyres, tail wheel</name><value>whole</value><condition><and><not><property>/systems/damage/leg-left</property></not><not><property>/systems/damage/leg-right</property></not><not><property>/systems/damage/leg-tail</property></not></and></condition><binding><command>nasal</command><script>outside.acts.legLeft();</script></binding></item>
+  </checklist>
+  <checklist><title>Before the first start of the day (4-4, RLE 39)</title>
+    <item><name>Magnetos</name><value>0</value><condition><and><not><property>/controls/engines/engine[0]/magnetos</property></not></and></condition><binding><command>property-assign</command><property>/controls/engines/engine[0]/magnetos</property><value type="double">0</value></binding></item>
+    <item><name>Propeller by hand</name><value>3 to 4 turns</value><condition><and><less-than><property>/systems/cylinders/liquid</property><value>0.1</value></less-than></and></condition><binding><command>nasal</command><script>care.turn(4);</script></binding></item>
+    <item><name>If it stops hard</name><value>do not force it: lower plugs out, drain</value><condition><and><less-than><property>/systems/cylinders/locked</property><value>0.5</value></less-than></and></condition><binding><command>nasal</command><script>care.drain();</script></binding></item>
+    <item><name>Below 5 deg C</name><value>upper shutters closed, take them off before flight</value></item>
+  </checklist>
+  <checklist><title>Engine start (4-4)</title>
+    <item><name>Parking brake</name><value>SET</value><condition><and><property>/controls/gear/brake-parking</property></and></condition><binding><command>property-assign</command><property>/controls/gear/brake-parking</property><value type="double">1</value></binding></item>
+    <item><name>Battery</name><value>ON</value><condition><and><property>/controls/electric/battery-switch</property></and></condition><binding><command>property-assign</command><property>/controls/electric/battery-switch</property><value type="double">1</value></binding></item>
+    <item><name>Gyro compass</name><value>ON, set after 5 minutes</value><condition><and><property>/sim/model/wilga/overhead/gyro-compass</property></and></condition><binding><command>property-assign</command><property>/sim/model/wilga/overhead/gyro-compass</property><value type="double">1</value></binding></item>
+    <item><name>Stick</name><value>FULLY BACK</value><condition><and><less-than><property>/controls/flight/elevator</property><value>-0.8</value></less-than></and></condition></item>
+    <item><name>Fuel cock</name><value>L+P</value><condition><and><greater-than><property>/controls/fuel/cock</property><value>1.5</value></greater-than><less-than><property>/controls/fuel/cock</property><value>2.5</value></less-than></and></condition><binding><command>property-assign</command><property>/controls/fuel/cock</property><value type="double">2</value></binding></item>
+    <item><name>Primer</name><value>2 to 3 strokes in summer, 3 to 5 in winter</value><condition><and><greater-than><property>/fdm/jsbsim/systems/fuel/prime</property><value>1.5</value></greater-than></and></condition></item>
+    <item><name>Throttle</name><value>for 900 to 1200 rpm, about 35 %</value><condition><and><greater-than><property>/controls/engines/engine[0]/throttle</property><value>0.28</value></greater-than><less-than><property>/controls/engines/engine[0]/throttle</property><value>0.46</value></less-than></and></condition><binding><command>property-assign</command><property>/controls/engines/engine[0]/throttle</property><value type="double">0.36</value></binding></item>
+    <item><name>Main air valve</name><value>OPEN</value><condition><and><property>/controls/start/air-valve</property></and></condition><binding><command>property-assign</command><property>/controls/start/air-valve</property><value type="double">1</value></binding></item>
+    <item><name>Generator</name><value>ON</value><condition><and><property>/controls/electric/engine/generator</property></and></condition><binding><command>property-assign</command><property>/controls/electric/engine/generator</property><value type="double">1</value></binding></item>
+    <item><name>Start circuit</name><value>ON</value><condition><and><property>/controls/start/switch</property></and></condition><binding><command>property-assign</command><property>/controls/start/switch</property><value type="double">1</value></binding></item>
+    <item><name>Gauges</name><value>ON</value><condition><and><property>/sim/model/wilga/overhead/oil-pressure</property><property>/sim/model/wilga/overhead/fuel-pressure</property><property>/sim/model/wilga/overhead/temperatures</property></and></condition><binding><command>property-assign</command><property>/sim/model/wilga/overhead/oil-pressure</property><value type="double">1</value></binding><binding><command>property-assign</command><property>/sim/model/wilga/overhead/fuel-pressure</property><value type="double">1</value></binding><binding><command>property-assign</command><property>/sim/model/wilga/overhead/temperatures</property><value type="double">1</value></binding></item>
+    <item><name>Start button</name><value>HOLD, key s</value></item>
+    <item><name>Magnetos after 1 second</name><value>1+2</value><condition><and><greater-than><property>/controls/engines/engine[0]/magnetos</property><value>2.5</value></greater-than></and></condition><binding><command>property-assign</command><property>/controls/engines/engine[0]/magnetos</property><value type="double">3</value></binding></item>
+    <item><name>Oil pressure within 15 to 20 s</name><value>over 1.5 kG/cm2</value><condition><and><greater-than><property>/systems/engine/oil-press-kgcm2</property><value>1.5</value></greater-than></and></condition></item>
+  </checklist>
+  <checklist><title>Warm-up and run-up (4-7 to 4-12)</title>
+    <item><name>900 to 1000 rpm</name><value>until the oil gets warmer</value><condition><and><greater-than><property>/systems/engine/rpm</property><value>850</value></greater-than><less-than><property>/systems/engine/rpm</property><value>1050</value></less-than></and></condition></item>
+    <item><name>1200 to 1300 rpm</name><value>until heads 100, oil 30 deg C</value><condition><and><greater-than><property>/systems/engine/cht-degc</property><value>100</value></greater-than><greater-than><property>/systems/engine/oil-degc</property><value>30</value></greater-than></and></condition></item>
+    <item><name>1600, 1800, 2000 rpm</name><value>1 minute each, heads 140 deg C</value><condition><and><greater-than><property>/systems/engine/cht-degc</property><value>140</value></greater-than></and></condition></item>
+    <item><name>Nominal power, 2050 rpm</name><value>oil 4 to 6, fuel 0.2 to 0.5 kG/cm2</value></item>
+    <item><name>Each magneto at 1800 rpm</name><value>at most 60 rpm less</value></item>
+    <item><name>Generator at 1600 to 1700 rpm</name><value>26.5 to 28.5 V, press the V button</value><condition><and><greater-than><property>/systems/electrics/volts</property><value>26.5</value></greater-than><less-than><property>/systems/electrics/volts</property><value>28.5</value></less-than></and></condition></item>
+    <item><name>Propeller lever back from 2000 rpm</name><value>1300 to 1400 rpm, then forward</value></item>
+    <item><name>Carburettor heat at 1860 rpm</name><value>temperature rises, then OFF</value></item>
+    <item><name>Full throttle, 20 to 30 s</name><value>oil at most 75, heads at most 230 deg C</value></item>
+    <item><name>Idle</name><value>at most 500 rpm, oil over 1.5</value></item>
+  </checklist>
+  <checklist><title>Before take-off (4-15)</title>
+    <item><name>Horizon</name><value>steady 5 minutes after it was switched on</value><condition><and><greater-than><property>/instrumentation/attitude-indicator/spin</property><value>0.8</value></greater-than></and></condition></item>
+    <item><name>Compass</name><value>gyro and magnetic agree</value></item>
+    <item><name>Trim</name><value>take-off, green field</value><condition><and><greater-than><property>/controls/flight/elevator-trim</property><value>-0.25</value></greater-than><less-than><property>/controls/flight/elevator-trim</property><value>0.5</value></less-than></and></condition><binding><command>property-assign</command><property>/controls/flight/elevator-trim</property><value type="double">0.1</value></binding></item>
+    <item><name>Propeller lever</name><value>FORWARD</value><condition><and><greater-than><property>/controls/engines/engine[0]/propeller-pitch</property><value>0.97</value></greater-than></and></condition><binding><command>property-assign</command><property>/controls/engines/engine[0]/propeller-pitch</property><value type="double">1</value></binding></item>
+    <item><name>Upper shutters</name><value>OPEN</value><condition><and><not><property>/controls/engine/upper-shutters</property></not></and></condition><binding><command>property-assign</command><property>/controls/engine/upper-shutters</property><value type="double">0</value></binding></item>
+    <item><name>Shutters and oil cooler</name><value>OPEN</value><condition><and><greater-than><property>/controls/engine/cowl-shutters</property><value>0.9</value></greater-than><greater-than><property>/controls/engine/oil-shutter</property><value>0.9</value></greater-than></and></condition><binding><command>property-assign</command><property>/controls/engine/cowl-shutters</property><value type="double">1</value></binding><binding><command>property-assign</command><property>/controls/engine/oil-shutter</property><value type="double">1</value></binding></item>
+    <item><name>Carburettor heat</name><value>OFF</value><condition><and><less-than><property>/controls/engine/carb-heat</property><value>0.05</value></less-than></and></condition><binding><command>property-assign</command><property>/controls/engine/carb-heat</property><value type="double">0</value></binding></item>
+    <item><name>Flaps</name><value>21</value><condition><and><greater-than><property>/controls/flight/flaps</property><value>0.3</value></greater-than><less-than><property>/controls/flight/flaps</property><value>0.7</value></less-than></and></condition><binding><command>property-assign</command><property>/controls/flight/flaps</property><value type="double">0.4773</value></binding></item>
+    <item><name>Mixture</name><value>RICH, knob pushed in</value><condition><and><greater-than><property>/controls/engines/engine[0]/mixture</property><value>0.97</value></greater-than></and></condition><binding><command>property-assign</command><property>/controls/engines/engine[0]/mixture</property><value type="double">1</value></binding></item>
+    <item><name>Pitot heat, damp and under 5 deg C</name><value>ON</value></item>
+    <item><name>Doors</name><value>CLOSED</value><condition><and><less-than><property>/sim/model/wilga/door-p</property><value>0.01</value></less-than><less-than><property>/sim/model/wilga/door-s</property><value>0.01</value></less-than></and></condition></item>
+    <item><name>Parking brake</name><value>OFF</value><condition><and><not><property>/controls/gear/brake-parking</property></not></and></condition><binding><command>property-assign</command><property>/controls/gear/brake-parking</property><value type="double">0</value></binding></item>
+  </checklist>
+  <checklist><title>Take-off and climb (4-17)</title>
+    <item><name>Throttle</name><value>FULL, at most 5 minutes at 2350 rpm</value><condition><and><greater-than><property>/controls/engines/engine[0]/throttle</property><value>0.97</value></greater-than></and></condition></item>
+    <item><name>Tail wheel up</name><value>65 to 80 km/h</value></item>
+    <item><name>Lift off, flaps 21</name><value>95 km/h (108 without, 82 with full flaps)</value></item>
+    <item><name>Speed</name><value>115 km/h by 10 m</value><condition><and><greater-than><property>/velocities/airspeed-kt</property><value>58.31533477321814</value></greater-than><less-than><property>/velocities/airspeed-kt</property><value>67.49460043196544</value></less-than></and></condition></item>
+    <item><name>Brakes</name><value>stop the wheels</value></item>
+    <item><name>Flaps, above 50 m</name><value>UP</value><condition><and><less-than><property>/controls/flight/flaps</property><value>0.05</value></less-than></and></condition><binding><command>property-assign</command><property>/controls/flight/flaps</property><value type="double">0</value></binding></item>
+    <item><name>Propeller</name><value>2050 rpm</value><condition><and><greater-than><property>/systems/engine/rpm</property><value>1980</value></greater-than><less-than><property>/systems/engine/rpm</property><value>2100</value></less-than></and></condition><binding><command>property-assign</command><property>/controls/engines/engine[0]/propeller-pitch</property><value type="double">0.7</value></binding></item>
+    <item><name>From 2000 m</name><value>lean the mixture</value></item>
+  </checklist>
+  <checklist><title>Cruise (4-19)</title>
+    <item><name>Cruise I</name><value>1860 rpm, 680 mmHg: 165 km/h</value></item>
+    <item><name>Cruise II</name><value>1730 rpm, 630 mmHg: 151 km/h</value></item>
+    <item><name>Heads</name><value>140 to 210 deg C</value><condition><and><greater-than><property>/systems/engine/cht-degc</property><value>140</value></greater-than><less-than><property>/systems/engine/cht-degc</property><value>210</value></less-than></and></condition></item>
+    <item><name>Fuel cock</name><value>stays at L+P</value><condition><and><greater-than><property>/controls/fuel/cock</property><value>1.5</value></greater-than><less-than><property>/controls/fuel/cock</property><value>2.5</value></less-than></and></condition></item>
+  </checklist>
+  <checklist><title>Approach and landing (4-23)</title>
+    <item><name>Propeller lever</name><value>FORWARD</value><condition><and><greater-than><property>/controls/engines/engine[0]/propeller-pitch</property><value>0.97</value></greater-than></and></condition><binding><command>property-assign</command><property>/controls/engines/engine[0]/propeller-pitch</property><value type="double">1</value></binding></item>
+    <item><name>Carburettor heat</name><value>as needed</value></item>
+    <item><name>Flaps</name><value>44</value><condition><and><greater-than><property>/controls/flight/flaps</property><value>0.8</value></greater-than></and></condition><binding><command>property-assign</command><property>/controls/flight/flaps</property><value type="double">1</value></binding></item>
+    <item><name>Approach speed</name><value>120 km/h</value><condition><and><greater-than><property>/velocities/airspeed-kt</property><value>60.475161987041034</value></greater-than><less-than><property>/velocities/airspeed-kt</property><value>69.11447084233261</value></less-than></and></condition></item>
+    <item><name>Touchdown</name><value>95 km/h with flaps 44, 110 without</value></item>
+  </checklist>
+  <checklist><title>Engine stop (4-14)</title>
+    <item><name>700 to 800 rpm, shutters open</name><value>until heads 140 to 150 deg C</value><condition><and><less-than><property>/systems/engine/cht-degc</property><value>150</value></less-than></and></condition></item>
+    <item><name>1900 to 2000 rpm</name><value>20 to 30 s, burns the plugs clean</value></item>
+    <item><name>600 to 700 rpm, magnetos</name><value>0</value><condition><and><not><property>/controls/engines/engine[0]/magnetos</property></not></and></condition><binding><command>property-assign</command><property>/controls/engines/engine[0]/magnetos</property><value type="double">0</value></binding></item>
+    <item><name>Throttle</name><value>forward, then back</value></item>
+    <item><name>Fuel cock</name><value>CLOSED</value><condition><and><not><property>/controls/fuel/cock</property></not></and></condition><binding><command>property-assign</command><property>/controls/fuel/cock</property><value type="double">0</value></binding></item>
+    <item><name>All switches</name><value>OFF</value><condition><and><not><property>/controls/electric/battery-switch</property></not></and></condition><binding><command>nasal</command><script>acconfig.shutdown();</script></binding></item>
+    <item><name>Parking brake</name><value>SET</value><condition><and><property>/controls/gear/brake-parking</property></and></condition><binding><command>property-assign</command><property>/controls/gear/brake-parking</property><value type="double">1</value></binding></item>
+  </checklist>
+  <checklist><title>After flight (RLE 38, IFL 4-32)</title>
+    <item><name>Below 0 deg C: air bottles</name><value>blow the water out within 3 minutes</value><condition><and><less-than><property>/systems/water/air-l</property><value>0.003</value></less-than></and></condition><binding><command>nasal</command><script>outside.acts.drainAir();</script></binding></item>
+    <item><name>Tanks</name><value>full: less water by the morning</value></item>
+  </checklist>
+  <checklist><title>Emergency: engine stops in flight (3)</title>
+    <item><name>Speed</name><value>110 to 120 km/h</value><condition><and><greater-than><property>/velocities/airspeed-kt</property><value>56.69546436285097</value></greater-than><less-than><property>/velocities/airspeed-kt</property><value>67.49460043196544</value></less-than></and></condition></item>
+    <item><name>Fuel cock</name><value>L+P</value><condition><and><greater-than><property>/controls/fuel/cock</property><value>1.5</value></greater-than><less-than><property>/controls/fuel/cock</property><value>2.5</value></less-than></and></condition><binding><command>property-assign</command><property>/controls/fuel/cock</property><value type="double">2</value></binding></item>
+    <item><name>Mixture</name><value>RICH</value><condition><and><greater-than><property>/controls/engines/engine[0]/mixture</property><value>0.97</value></greater-than></and></condition><binding><command>property-assign</command><property>/controls/engines/engine[0]/mixture</property><value type="double">1</value></binding></item>
+    <item><name>Magnetos</name><value>1+2</value><condition><and><greater-than><property>/controls/engines/engine[0]/magnetos</property><value>2.5</value></greater-than></and></condition><binding><command>property-assign</command><property>/controls/engines/engine[0]/magnetos</property><value type="double">3</value></binding></item>
+    <item><name>No restart: fuel cock, magnetos</name><value>CLOSED, 0</value></item>
+    <item><name>Before touching down: battery</name><value>OFF</value></item>
+  </checklist>
+</PropertyList>

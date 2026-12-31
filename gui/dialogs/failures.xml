@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <name>wilga-failures</name><layout>vbox</layout><resizable>false</resizable><modal>false</modal>
+  <group><layout>hbox</layout><empty><stretch>true</stretch></empty><text><label>Faults</label></text><empty><stretch>true</stretch></empty></group>
+  <hrule/>
+  <group><layout>vbox</layout><default-padding>4</default-padding>
+    <checkbox><halign>left</halign><label>Engine stops (no spark)</label><property>/controls/failures/engine</property><live>true</live><binding><command>dialog-apply</command></binding></checkbox>
+    <checkbox><halign>left</halign><label>Fuel pump: the hand primer can keep it running</label><property>/controls/failures/fuel-pump</property><live>true</live><binding><command>dialog-apply</command></binding></checkbox>
+    <checkbox><halign>left</halign><label>Oil pressure lost: the propeller goes to coarse</label><property>/controls/failures/oil-pressure</property><live>true</live><binding><command>dialog-apply</command></binding></checkbox>
+    <checkbox><halign>left</halign><label>Generator: the battery lasts for a limited time</label><property>/controls/failures/generator</property><live>true</live><binding><command>dialog-apply</command></binding></checkbox>
+    <checkbox><halign>left</halign><label>Magneto 1 dead</label><property>/controls/failures/magneto-left</property><live>true</live><binding><command>dialog-apply</command></binding></checkbox>
+    <checkbox><halign>left</halign><label>Two spark plugs dead: shows in the magneto test</label><property>/controls/failures/spark-plugs</property><live>true</live><binding><command>dialog-apply</command></binding></checkbox>
+    <checkbox><halign>left</halign><label>One cylinder does not work: the engine shakes</label><property>/controls/failures/cylinder</property><live>true</live><binding><command>dialog-apply</command></binding></checkbox>
+    <checkbox><halign>left</halign><label>Oil leak: oil gets hot, then the pressure goes</label><property>/controls/failures/oil-leak</property><live>true</live><binding><command>dialog-apply</command></binding></checkbox>
+  </group>
+  <hrule/>
+  <group><layout>hbox</layout><default-padding>6</default-padding>
+    <button><legend>Repair all</legend><binding><command>nasal</command><script>foreach (var k; keys(pts.Fail)) pts.Fail[k].setValue(0);</script></binding><binding><command>dialog-update</command></binding></button>
+    <button><legend>Close</legend><default>true</default><key>Esc</key><binding><command>dialog-close</command></binding></button>
+  </group>
+</PropertyList>

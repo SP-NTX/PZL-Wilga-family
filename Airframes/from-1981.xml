@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <name>Wilga 35A, built from 1981</name>
+  <sort type="int">2</sort>
+  <look>panel-later-polish</look>
+  <empty-kg type="double">940</empty-kg>
+  <empty-kgm type="double">394.8</empty-kgm>
+  <max-kg type="double">1350</max-kg>
+  <fuel-limit-l type="double">180</fuel-limit-l>
+  <equipment><rs-6102 type="bool">true</rs-6102></equipment>
+</PropertyList>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system name="wilga-core">
+  <channel name="Core">
+    <switch name="systems/core/wow-any">
+      <default value="0"/>
+      <test logic="OR" value="1">
+        gear/unit[0]/WOW eq 1
+        gear/unit[1]/WOW eq 1
+        gear/unit[2]/WOW eq 1
+      </test>
+      <output>/systems/core/wow-any</output>
+    </switch>
+    <switch name="systems/core/wow-all">
+      <default value="0"/>
+      <test logic="AND" value="1">
+        gear/unit[0]/WOW eq 1
+        gear/unit[1]/WOW eq 1
+        gear/unit[2]/WOW eq 1
+      </test>
+      <output>/systems/core/wow-all</output>
+    </switch>
+    <pure_gain name="systems/core/weight-kg">
+      <input>inertia/weight-lbs</input>
+      <gain>0.45359237</gain>
+      <output>/systems/core/weight-kg</output>
+    </pure_gain>
+    <fcs_function name="systems/core/cg-pct-mac">
+      <function>
+        <product>
+          <value>100</value>
+          <quotient>
+            <difference>
+              <product><property>inertia/cg-x-in</property><value>0.0254</value></product>
+              <property>metrics/mac-le-x-m</property>
+            </difference>
+            <property>metrics/mac-m</property>
+          </quotient>
+        </product>
+      </function>
+      <output>/systems/core/cg-pct-mac</output>
+    </fcs_function>
+  </channel>
+</system>

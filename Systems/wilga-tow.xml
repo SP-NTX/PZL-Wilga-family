@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system name="wilga-tow">
+ <channel name="wilga-tow">
+  <fcs_function name="systems/tow/on"><function><and><gt><property>/controls/tow/gliders</property><value>0.5</value></gt><lt><property>/sim/model/wilga/red-handle</property><value>0.5</value></lt><or><gt><property>/controls/tow/hook-up</property><value>0.5</value></gt><and><gt><property>/systems/tow/attached</property><value>0.5</value></gt><lt><property>/systems/tow/pull-n</property><value>10500</value></lt></and></or></and></function><output>/systems/tow/attached</output></fcs_function>
+  <fcs_function name="systems/tow/mass-kg"><function><table><independentVar>/controls/tow/gliders</independentVar><tableData>
+      0 0
+      1 540
+      2 580
+      3 870
+     </tableData></table></function></fcs_function>
+  <fcs_function name="systems/tow/wing-m2"><function><table><independentVar>/controls/tow/gliders</independentVar><tableData>
+      0 0
+      1 20
+      2 30
+      3 45
+     </tableData></table></function></fcs_function>
+  <lag_filter name="systems/tow/speed-late"><input>velocities/vt-fps</input><c1>1.66667</c1></lag_filter>
+  <fcs_function name="systems/tow/accel"><function><product><difference><property>velocities/vt-fps</property><property>systems/tow/speed-late</property></difference><value>0.508</value></product></function></fcs_function>
+  <fcs_function name="systems/tow/climb"><function><quotient><product><property>velocities/h-dot-fps</property><value>0.3048</value></product><max><value>12</value><product><property>velocities/vt-fps</property><value>0.3048</value></product></max></quotient></function></fcs_function>
+  <lag_filter name="systems/tow/climb-late"><input>systems/tow/climb</input><c1>0.833333</c1></lag_filter>
+  <fcs_function name="systems/tow/flying"><function><max><value>0</value><min><value>1</value><quotient><product><property>aero/qbar-psf</property><value>47.88</value></product><value>230</value></quotient></min></max></function></fcs_function>
+  <fcs_function name="systems/tow/drag"><function><sum><product><product><table><independentVar>/controls/tow/gliders</independentVar><tableData>
+      0 0
+      1 0.016
+      2 0.016
+      3 0.016
+     </tableData></table><product><property>aero/qbar-psf</property><value>47.88</value></product></product><property>systems/tow/wing-m2</property></product><quotient><product><table><independentVar>/controls/tow/gliders</independentVar><tableData>
+      0 0
+      1 0.0234
+      2 0.025
+      3 0.025
+     </tableData></table><pow><product><product><property>systems/tow/mass-kg</property><value>9.81</value></product><property>systems/tow/flying</property></product><value>2</value></pow></product><max><value>60</value><product><product><property>aero/qbar-psf</property><value>47.88</value></product><property>systems/tow/wing-m2</property></product></max></quotient></sum></function></fcs_function>
+  <fcs_function name="systems/tow/want"><function><product><property>systems/tow/on</property><max><value>0</value><min><value>12000</value><sum><property>systems/tow/drag</property><product><property>systems/tow/mass-kg</property><sum><sum><property>systems/tow/accel</property><product><value>9.81</value><property>systems/tow/climb-late</property></product></sum><product><product><value>0.3924</value><difference><value>1</value><property>systems/tow/flying</property></difference></product><max><value>0</value><min><value>1</value><quotient><product><property>velocities/vt-fps</property><value>0.3048</value></product><value>0.5</value></quotient></min></max></product></sum></product></sum></min></max></product></function></fcs_function>
+  <lag_filter name="systems/tow/pull"><input>systems/tow/want</input><c1>4</c1><output>/systems/tow/pull-n</output></lag_filter>
+  <fcs_function name="systems/tow/force-lbs"><function><quotient><product><property>systems/tow/pull</property><property>systems/tow/on</property></product><value>4.44822</value></quotient></function></fcs_function>
+ </channel>
+</system>

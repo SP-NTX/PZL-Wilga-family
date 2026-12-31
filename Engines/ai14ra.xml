@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<piston_engine name="AI-14RA">
+ <minmp unit="INHG">13.25</minmp><maxmp unit="INHG">29.9</maxmp><man-press-lag>0.25</man-press-lag>
+ <displacement unit="IN3">618.2</displacement><bore unit="IN">4.134</bore><stroke unit="IN">5.118</stroke><cylinders>9</cylinders><compression-ratio>5.9</compression-ratio>
+ <cycles>4</cycles><idlerpm>420</idlerpm><maxrpm>2350</maxrpm><maxhp>260</maxhp><maxthrottle>1</maxthrottle><minthrottle>0</minthrottle><sparkfaildrop>0.045</sparkfaildrop>
+ <volumetric-efficiency>0.8</volumetric-efficiency><bsfc>5.04852</bsfc><static-friction unit="HP">9</static-friction><dynamic-fmep unit="PA">18400</dynamic-fmep><static-fmep unit="PA">46500</static-fmep>
+ <starter-rpm>400</starter-rpm><starter-torque>640</starter-torque>
+ <numboostspeeds>1</numboostspeeds><ratedboost1 unit="PSI">0.6768</ratedboost1><ratedpower1 unit="HP">260</ratedpower1><ratedrpm1>2350</ratedrpm1><ratedaltitude1 unit="FT">0</ratedaltitude1><boostoverride>1</boostoverride>
+ <table name="MIXTURE" type="internal"><tableData>
+      0.0300 0.0000
+      0.0450 0.0000
+      0.0500 9.0000
+      0.0580 13.7931
+      0.0665 14.5113
+      0.0740 13.5135
+      0.0820 12.1951
+      0.0866 11.4319
+      0.0948 10.1793
+      0.1050 8.4762
+      0.1150 6.6087
+      0.1250 4.1600
+      0.1400 0.0000
+ </tableData></table>
+</piston_engine>

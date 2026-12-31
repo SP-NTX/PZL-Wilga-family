@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <nopreview/>
+  <particlesystem>
+    <name>exhaust-left</name><texture>smoke-puff.png</texture><emissive>false</emissive><lighting>false</lighting>
+    <offsets><x-m>1.22</x-m><y-m>-0.33</y-m><z-m>-0.63</z-m></offsets>
+    <condition><greater-than><property>/systems/engine/smoke</property><value>0.02</value></greater-than></condition>
+    <attach>world</attach><placer><type>point</type></placer>
+    <shooter><theta-min-deg>80</theta-min-deg><theta-max-deg>100</theta-max-deg><phi-min-deg>-10</phi-min-deg><phi-max-deg>10</phi-max-deg><speed-mps>11</speed-mps>
+      <rotation-speed><x-min-deg-sec>0</x-min-deg-sec><y-min-deg-sec>0</y-min-deg-sec><z-min-deg-sec>-50</z-min-deg-sec><x-max-deg-sec>0</x-max-deg-sec><y-max-deg-sec>0</y-max-deg-sec><z-max-deg-sec>50</z-max-deg-sec></rotation-speed></shooter>
+    <counter><particles-per-sec><property>/systems/engine/smoke</property><factor>45</factor><spread>6</spread></particles-per-sec></counter>
+    <align>billboard</align>
+    <particle><start><color><red><expression><product><property>/rendering/scene/diffuse/red</property><difference><value>0.72</value><product><value>0.66</value><property>/systems/engine/fire</property></product></difference></product></expression></red><green><expression><product><property>/rendering/scene/diffuse/red</property><difference><value>0.75</value><product><value>0.69</value><property>/systems/engine/fire</property></product></difference></product></expression></green><blue><expression><product><property>/rendering/scene/diffuse/red</property><difference><value>0.8</value><product><value>0.74</value><property>/systems/engine/fire</property></product></difference></product></expression></blue><alpha><value>0.17</value></alpha></color><size><value>0.18</value></size></start><end><color><red><expression><product><property>/rendering/scene/diffuse/red</property><difference><value>0.72</value><product><value>0.66</value><property>/systems/engine/fire</property></product></difference></product></expression></red><green><expression><product><property>/rendering/scene/diffuse/red</property><difference><value>0.75</value><product><value>0.69</value><property>/systems/engine/fire</property></product></difference></product></expression></green><blue><expression><product><property>/rendering/scene/diffuse/red</property><difference><value>0.8</value><product><value>0.74</value><property>/systems/engine/fire</property></product></difference></product></expression></blue><alpha><value>0.0</value></alpha></color><size><value>1.9</value></size></end><life-sec><value>2.0</value></life-sec><radius-m>0.1</radius-m><mass-kg>0.1</mass-kg></particle>
+    <program><fluid>air</fluid><gravity type="bool">false</gravity><wind type="bool">true</wind></program>
+  </particlesystem>
+</PropertyList>

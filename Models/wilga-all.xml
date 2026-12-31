@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+ <model><name>wilga</name><path>wilga.xml</path></model>
+ <model><name>wilga-glass</name><path>wilga-glass.xml</path></model>
+ <model><name>extras</name><path>extras.xml</path></model>
+ <model><name>smoke-left</name><path>Effects/smoke-left.xml</path></model>
+ <model><name>smoke-right</name><path>Effects/smoke-right.xml</path></model>
+ <model><name>sight</name><path>Senses/sight.xml</path></model>
+</PropertyList>

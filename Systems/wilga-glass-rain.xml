@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <filter>
+    <name>wilga-glass-rain</name><type>gain</type><gain>1</gain>
+    <input><condition><and><property>/sim/rendering/hdr-lite/enabled</property><equals><property>/sim/rendering/hdr-lite/canopy/rain-source</property><value>hdr-lite</value></equals></and></condition><value>0</value></input>
+    <input><property>/environment/rain-eff-intensity-norm</property></input>
+    <output><property>/systems/glass/rain-norm</property></output>
+  </filter>
+</PropertyList>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <name>Parachuting</name>
+  <sort type="int">20</sort>
+  <livery>SP-EBK</livery>
+  <options>
+    <door-right type="bool">false</door-right>
+    <dual-controls type="bool">false</dual-controls>
+    <parachute-step type="bool">true</parachute-step>
+    <parachute-belt type="bool">true</parachute-belt>
+    <seat-turned type="bool">true</seat-turned>
+  </options>
+</PropertyList>
