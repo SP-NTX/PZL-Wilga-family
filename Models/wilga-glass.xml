@@ -2,7 +2,7 @@
 <PropertyList>
  <path>wilga-glass.ac</path>
  <effect>
-  <inherits-from>Aircraft/PZL-104-Wilga/Models/Effects/wilga-glass</inherits-from>
+  <inherits-from>Aircraft/PZL-Wilga-family/Models/Effects/wilga-glass</inherits-from>
   <object-name>body_glass</object-name>
   <object-name>door_p_glass</object-name>
   <object-name>opt_door_right__door_s_glass</object-name>

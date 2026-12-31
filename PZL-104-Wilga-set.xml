@@ -11,20 +11,20 @@
     <aero>PZL-104-Wilga</aero>
     <minimum-fg-version>2024.1.8</minimum-fg-version>
     <rating><FDM type="int">4</FDM><systems type="int">5</systems><cockpit type="int">5</cockpit><model type="int">4</model></rating>
-    <model n="0"><path>Aircraft/PZL-104-Wilga/Models/wilga-all.xml</path><wilga><cabin-heat type="double">0</cabin-heat><red-handle type="double">0</red-handle><visor-p type="double">0</visor-p><visor-s type="double">0</visor-s><skis-down type="double">0</skis-down></wilga><map><default_exit><x-offset-m type="float">2.9</x-offset-m><y-offset-m type="float">-1.5</y-offset-m></default_exit></map></model>
+    <model n="0"><path>Aircraft/PZL-Wilga-family/Models/wilga-all.xml</path><wilga><cabin-heat type="double">0</cabin-heat><red-handle type="double">0</red-handle><visor-p type="double">0</visor-p><visor-s type="double">0</visor-s><skis-down type="double">0</skis-down></wilga><map><default_exit><x-offset-m type="float">2.9</x-offset-m><y-offset-m type="float">-1.5</y-offset-m></default_exit></map></model>
     <systems>
-      <path>Aircraft/PZL-104-Wilga/Systems/systems.xml</path>
+      <path>Aircraft/PZL-Wilga-family/Systems/systems.xml</path>
       <electrical><path></path></electrical>
-      <property-rule n="100"><name>wilga-gauges</name><path>Aircraft/PZL-104-Wilga/Systems/wilga-gauges.xml</path></property-rule>
-      <property-rule n="101"><name>wilga-sound-levels</name><path>Aircraft/PZL-104-Wilga/Systems/wilga-sound-levels.xml</path></property-rule>
-      <property-rule n="102"><name>wilga-glass-rain</name><path>Aircraft/PZL-104-Wilga/Systems/wilga-glass-rain.xml</path></property-rule>
+      <property-rule n="100"><name>wilga-gauges</name><path>Aircraft/PZL-Wilga-family/Systems/wilga-gauges.xml</path></property-rule>
+      <property-rule n="101"><name>wilga-sound-levels</name><path>Aircraft/PZL-Wilga-family/Systems/wilga-sound-levels.xml</path></property-rule>
+      <property-rule n="102"><name>wilga-glass-rain</name><path>Aircraft/PZL-Wilga-family/Systems/wilga-glass-rain.xml</path></property-rule>
     </systems>
     <rendering><hdr-lite>
       <exhaust><point n="0"><x-m type="double">1.2</x-m><y-m type="double">-0.33</y-m><z-m type="double">-0.63</z-m></point></exhaust>
       <canopy><rain-source type="string">hdr-lite</rain-source></canopy>
     </hdr-lite></rendering>
-    <sound><path>Aircraft/PZL-104-Wilga/Sounds/wilga-sound.xml</path></sound>
-    <instrumentation><path>Aircraft/PZL-104-Wilga/Systems/instrumentation.xml</path></instrumentation>
+    <sound><path>Aircraft/PZL-Wilga-family/Sounds/wilga-sound.xml</path></sound>
+    <instrumentation><path>Aircraft/PZL-Wilga-family/Systems/instrumentation.xml</path></instrumentation>
     <chase-distance-m type="double">-30</chase-distance-m>
     <view n="0">
       <internal type="bool">true</internal>
@@ -195,16 +195,16 @@
     </gear>
   </systems>
   <nasal>
-    <pbr_als_fix><file>Aircraft/PZL-104-Wilga/Nasal/pbr-als-fix.nas</file></pbr_als_fix>
-    <pts><file>Aircraft/PZL-104-Wilga/Nasal/property-tree-setup.nas</file></pts>
-    <acconfig><file>Aircraft/PZL-104-Wilga/Nasal/acconfig.nas</file></acconfig>
-    <airframe><file>Aircraft/PZL-104-Wilga/Nasal/airframe.nas</file></airframe>
-    <wilga><file>Aircraft/PZL-104-Wilga/Nasal/setup.nas</file></wilga>
-    <sounds><file>Aircraft/PZL-104-Wilga/Nasal/sound.nas</file></sounds>
-    <care><file>Aircraft/PZL-104-Wilga/Nasal/care.nas</file></care>
-    <spots><file>Aircraft/PZL-104-Wilga/Nasal/spots.nas</file></spots>
-    <outside><file>Aircraft/PZL-104-Wilga/Nasal/outside.nas</file></outside>
-    <senses><file>Aircraft/PZL-104-Wilga/Nasal/senses.nas</file></senses>
-    <core><file>Aircraft/PZL-104-Wilga/Nasal/core.nas</file></core>
+    <pbr_als_fix><file>Aircraft/PZL-Wilga-family/Nasal/pbr-als-fix.nas</file></pbr_als_fix>
+    <pts><file>Aircraft/PZL-Wilga-family/Nasal/property-tree-setup.nas</file></pts>
+    <acconfig><file>Aircraft/PZL-Wilga-family/Nasal/acconfig.nas</file></acconfig>
+    <airframe><file>Aircraft/PZL-Wilga-family/Nasal/airframe.nas</file></airframe>
+    <wilga><file>Aircraft/PZL-Wilga-family/Nasal/setup.nas</file></wilga>
+    <sounds><file>Aircraft/PZL-Wilga-family/Nasal/sound.nas</file></sounds>
+    <care><file>Aircraft/PZL-Wilga-family/Nasal/care.nas</file></care>
+    <spots><file>Aircraft/PZL-Wilga-family/Nasal/spots.nas</file></spots>
+    <outside><file>Aircraft/PZL-Wilga-family/Nasal/outside.nas</file></outside>
+    <senses><file>Aircraft/PZL-Wilga-family/Nasal/senses.nas</file></senses>
+    <core><file>Aircraft/PZL-Wilga-family/Nasal/core.nas</file></core>
   </nasal>
 </PropertyList>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PropertyList>
-  <name>Aircraft/PZL-104-Wilga/Models/Effects/wilga-disc</name>
+  <name>Aircraft/PZL-Wilga-family/Models/Effects/wilga-disc</name>
   <inherits-from>Effects/model-transparent</inherits-from>
   <technique n="5"><pass><depth><write-mask type="bool">false</write-mask></depth></pass></technique>
   <technique n="11"><pass><depth><write-mask type="bool">false</write-mask></depth></pass></technique>

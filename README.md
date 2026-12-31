@@ -1,6 +1,6 @@
 # PZL-104 Wilga 35A for FlightGear
 
-![PZL-104 Wilga 35A](PZL-104-Wilga/Splash/splash1.jpg)
+![PZL-104 Wilga 35A](Splash/splash1.jpg)
 
 The PZL-104 Wilga 35A is a Polish four-seat utility aircraft with a 260 hp AI-14RA radial engine and a constant-speed propeller. This is a detailed simulation of it for FlightGear, with a JSBSim flight model based on the aircraft's flight manual.
 
@@ -14,7 +14,7 @@ Current version: 0.14
 ## Installation
 
 1. Download this repository and unpack it.
-2. Copy the folder `PZL-104-Wilga` into your aircraft folder.
+2. Put the folder into your aircraft folder. It must be named `PZL-Wilga-family`; if you downloaded the ZIP file, remove `-master` from the name.
 3. In the FlightGear launcher, open *Add-ons* and add your aircraft folder if it is not listed yet.
 4. Select *PZL-104 Wilga 35A*.
 
@@ -56,7 +56,7 @@ All cockpit controls work with the mouse: left button or wheel up for more or on
 - **Checklists:** eleven, from the walk-round to engine failure in flight.
 - **Variants:** standard, parachuting, silencers, fixed skis, retractable skis, Russian or later Polish instrument panel, and two versions of SP-EBK.
 
-Choose paint, instruments and equipment under *Wilga > Paint, instruments, equipment*. To add your own airframe with its own mass and equipment, see [Airframes/README.md](PZL-104-Wilga/Airframes/README.md).
+Choose paint, instruments and equipment under *Wilga > Paint, instruments, equipment*. To add your own airframe with its own mass and equipment, see [Airframes/README.md](Airframes/README.md).
 
 ## Accuracy
 
@@ -82,6 +82,6 @@ SP-NTX, POLSKY1, ADAMEQ11 and FlightGear Polska Contributors
 
 ## Licence
 
-GNU General Public License, version 2 or later. See [LICENSE](PZL-104-Wilga/LICENSE).
+GNU General Public License, version 2 or later. See [LICENSE](LICENSE).
 
 For simulation only. Not for real-world flight training or flight planning.

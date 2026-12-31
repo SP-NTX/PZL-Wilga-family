@@ -2,7 +2,7 @@
 <PropertyList>
   <path>sight.ac</path>
   <nopreview/>
-  <effect><inherits-from>Aircraft/PZL-104-Wilga/Models/Senses/sight</inherits-from><object-name>senses-sight</object-name></effect>
+  <effect><inherits-from>Aircraft/PZL-Wilga-family/Models/Senses/sight</inherits-from><object-name>senses-sight</object-name></effect>
   <animation><type>noshadow</type><object-name>senses-sight</object-name></animation>
   <animation><type>select</type><object-name>senses-sight</object-name><condition>
     <property>/controls/senses/sight</property><property>/sim/current-view/internal</property><equals><property>/sim/current-view/view-number</property><value>0</value></equals>
