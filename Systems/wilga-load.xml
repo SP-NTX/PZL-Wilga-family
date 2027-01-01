@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <system name="wilga-load">
  <channel name="Load">
   <fcs_function name="systems/load/airframe-kg"><function><max><value>0.01</value><difference><property>/systems/airframe/empty-kg</property><value>800</value></difference></max></function></fcs_function>

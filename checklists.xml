@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <PropertyList>
   <checklist><title>Walk round, before flight (RLE 34 to 38, RLS 11)</title>
     <item><name>Snow, ice, frost</name><value>swept off wings, tail, windows</value><condition><and><less-than><property>/systems/ice/frost-norm</property><value>0.02</value></less-than><less-than><property>/systems/cabin/frost-norm</property><value>0.05</value></less-than></and></condition><binding><command>nasal</command><script>outside.acts.sweep();</script></binding></item>
@@ -19,6 +20,7 @@
     <item><name>Parking brake</name><value>SET</value><condition><and><property>/controls/gear/brake-parking</property></and></condition><binding><command>property-assign</command><property>/controls/gear/brake-parking</property><value type="double">1</value></binding></item>
     <item><name>Battery</name><value>ON</value><condition><and><property>/controls/electric/battery-switch</property></and></condition><binding><command>property-assign</command><property>/controls/electric/battery-switch</property><value type="double">1</value></binding></item>
     <item><name>Gyro compass</name><value>ON, set after 5 minutes</value><condition><and><property>/sim/model/wilga/overhead/gyro-compass</property></and></condition><binding><command>property-assign</command><property>/sim/model/wilga/overhead/gyro-compass</property><value type="double">1</value></binding></item>
+    <item><name>Stall warner</name><value>ON, if fitted</value><condition><and><or><property>/sim/model/wilga/overhead/stall-warner</property><not><property>/controls/equipment/stall-warner</property></not></or></and></condition><binding><command>property-assign</command><property>/sim/model/wilga/overhead/stall-warner</property><value type="double">1</value></binding></item>
     <item><name>Stick</name><value>FULLY BACK</value><condition><and><less-than><property>/controls/flight/elevator</property><value>-0.8</value></less-than></and></condition></item>
     <item><name>Fuel cock</name><value>L+P</value><condition><and><greater-than><property>/controls/fuel/cock</property><value>1.5</value></greater-than><less-than><property>/controls/fuel/cock</property><value>2.5</value></less-than></and></condition><binding><command>property-assign</command><property>/controls/fuel/cock</property><value type="double">2</value></binding></item>
     <item><name>Primer</name><value>2 to 3 strokes in summer, 3 to 5 in winter</value><condition><and><greater-than><property>/fdm/jsbsim/systems/fuel/prime</property><value>1.5</value></greater-than></and></condition></item>

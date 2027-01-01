@@ -4,12 +4,12 @@
 
 The PZL-104 Wilga 35A is a Polish four-seat utility aircraft with a 260 hp AI-14RA radial engine and a constant-speed propeller. This is a detailed simulation of it for FlightGear, with a JSBSim flight model based on the aircraft's flight manual.
 
-Current version: 0.14
+Current version: 0.15
 
 ## Requirements
 
 - FlightGear 2024.1.8 or later, stable branch. Development builds (`next`) are not supported.
-- About 350 MB of disk space.
+- About 400 MB of disk space.
 
 ## Installation
 
@@ -52,7 +52,9 @@ All cockpit controls work with the mouse: left button or wheel up for more or on
 - **Engine:** nine individually simulated cylinders, oil and temperature model, carburettor icing, flooding, fouled spark plugs, oil collecting in the lower cylinders, and wear from wrong handling.
 - **Systems:** air start, electrics, fuel, pitot-static system, cabin heating, window fogging, ice and frost.
 - **Failures and damage:** eight faults to practise. Damage from hard landings, excessive speed and overload can be switched off.
-- **Outside:** walk around the aircraft, refuel, drain water from the fuel, turn the propeller by hand, remove frost.
+- **Radios:** King KY 195B and KR 85 with KI 225 indicator, or the original set; every knob works.
+- **Stall warner:** red lamp, bell and tone in the headset.
+- **Outside:** walk around the aircraft, check the oil with the dipstick and top it up under the hatch in front of the windscreen, refuel, drain water from the fuel, turn the propeller by hand, remove frost.
 - **Checklists:** eleven, from the walk-round to engine failure in flight.
 - **Variants:** standard, parachuting, silencers, fixed skis, retractable skis, Russian or later Polish instrument panel, and two versions of SP-EBK.
 
@@ -67,7 +69,7 @@ Where the manuals give no data, values come from handbooks for related engines o
 ## Known limitations
 
 - Spin behaviour has not been compared with real data.
-- The ADF and the GB-1 have no working system behind them.
+- The original ADF and the GB-1 have no working system behind them. The King KR 85 works.
 - In the 3D model the wing is set at 4.5°. The manual gives 8°, which the flight model uses.
 - Chocks, tie-downs and covers are not available.
 - Testing so far consists of automated checks and scripted flights. Reports from pilots are welcome.

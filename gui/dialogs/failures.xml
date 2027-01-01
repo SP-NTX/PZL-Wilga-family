@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <PropertyList>
   <name>wilga-failures</name><layout>vbox</layout><resizable>false</resizable><modal>false</modal>
   <group><layout>hbox</layout><empty><stretch>true</stretch></empty><text><label>Faults</label></text><empty><stretch>true</stretch></empty></group>

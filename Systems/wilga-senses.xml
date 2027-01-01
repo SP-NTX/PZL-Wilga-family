@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <system name="wilga-senses">
  <channel name="wilga-senses">
   <fcs_function name="systems/senses/g"><function><max><value>-6</value><min><value>12</value><product><value>-1</value><property>accelerations/n-pilot-z-norm</property></product></min></max></function><output>/systems/senses/g</output></fcs_function>

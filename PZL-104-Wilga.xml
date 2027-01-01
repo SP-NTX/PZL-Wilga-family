@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <fdm_config name="PZL-104 Wilga 35A" version="2.0" release="ALPHA">
- <fileheader><author>SP-NTX, POLSKY1, ADAMEQ11, FlightGear Polska Contributors</author><version>0.14</version><description>PZL-104 Wilga 35A</description></fileheader>
+ <fileheader><author>SP-NTX, POLSKY1, ADAMEQ11, FlightGear Polska Contributors</author><version>0.15</version><description>PZL-104 Wilga 35A</description></fileheader>
  <metrics>
   <wingarea unit="M2">15.5</wingarea><wingspan unit="M">11.12</wingspan><chord unit="M">1.4</chord>
   <htailarea unit="M2">3.4</htailarea><htailarm unit="M">5.31</htailarm><vtailarea unit="M2">2.39</vtailarea><vtailarm unit="M">5.31</vtailarm>

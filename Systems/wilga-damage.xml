@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <system name="wilga-damage">
  <channel name="wilga-damage">
   <fcs_function name="systems/damage/jump"><function><gt><abs><difference><property>position/h-sl-ft</property><property>systems/damage/height-old</property></difference></abs><value>120</value></gt></function></fcs_function>

@@ -12,7 +12,7 @@ var coldDark = func {
 };
 
 var step = 0; var need = 3; var strokes = 0; var waited = 0;
-var gauges = func(v) foreach (var k; ["gyro-compass", "horizon", "turn-indicator", "radio", "oil-pressure", "fuel-pressure", "temperatures"]) setprop("/sim/model/wilga/overhead/" ~ k, v);
+var gauges = func(v) foreach (var k; ["gyro-compass", "horizon", "turn-indicator", "radio", "stall-warner", "oil-pressure", "fuel-pressure", "temperatures"]) setprop("/sim/model/wilga/overhead/" ~ k, v);
 var finish = func(text, state) {
 	timer.stop(); step = 0;
 	pts.Start.button.setValue(0); pts.Fuel.primer.setValue(0);
@@ -20,6 +20,7 @@ var finish = func(text, state) {
 	pts.Acconfig.autoconfigRunning.setBoolValue(0);
 	if (text != "") gui.popupTip(text);
 };
+var warm = func { pts.Engine.oilGathered.setValue(0); pts.Engine.warmUntil.setValue((getprop("/fdm/jsbsim/simulation/sim-time-sec") or 0) + 4); };
 var tick = func {
 	waited += 0.25;
 	if (step == 1 and (getprop("/systems/engine/outside-degc") or 15) < 5 and care.preheat()) { step = 0.5; waited = 0; }
@@ -43,8 +44,11 @@ var tick = func {
 	} elsif (step == 4) { pts.Start.button.setValue(1); waited = 0; step = 5; }
 	elsif (step == 5) {
 		if (waited >= 1) pts.Engine.magnetos.setValue(3);
-		if (waited > 1.5 and pts.Engine.running.getValue() and pts.Engine.rpm.getValue() > 600) finish("", "ready");
+		if (waited > 1.5 and pts.Engine.running.getValue() and pts.Engine.rpm.getValue() > 600) { warm(); waited = 0; step = 6; }
 		elsif (waited > 10) { pts.Engine.magnetos.setValue(0); finish("No start", "cold-dark"); }
+	} elsif (step == 6) {
+		if (!pts.Engine.running.getValue()) finish("No start", "cold-dark");
+		elsif (waited >= 4.5) finish("", "ready");
 	}
 };
 var timer = maketimer(0.25, tick);
@@ -64,7 +68,7 @@ var shutdown = func {
 var flying = func {
 	foreach (var x; [[pts.Electric.battery, 1], [pts.Electric.generator, 1], [pts.Fuel.cock, 2], [pts.Engine.magnetos, 3], [pts.Engine.throttle, 0.6], [pts.Engine.propeller, 0.7], [pts.Start.circuit, 1], [pts.Start.airValve, 1], [pts.Gear.brakeParking, 0]]) x[0].setValue(x[1]);
 	gauges(1); setprop("/controls/ground/chocks", 0);
-	pts.Engine.oilGathered.setValue(0); pts.Engine.warmUntil.setValue((getprop("/fdm/jsbsim/simulation/sim-time-sec") or 0) + 4);
+	warm();
 	foreach (var n; pts.Gyros) n.setValue(1);
 	setprop("/fdm/jsbsim/propulsion/set-running", 0);
 	pts.Acconfig.panelState.setValue("ready");
@@ -78,7 +82,7 @@ var begin = func {
 var door = func(side) {
 	var n = props.globals.getNode("/sim/model/wilga/door-" ~ side);
 	if (n.getValue() < 0.5 and (getprop("/velocities/groundspeed-kt") or 0) > 15) { gui.popupTip("Too fast to open a door"); return; }
-	interpolate(n, n.getValue() < 0.5 ? 1 : 0, 1);
+	var up = n.getValue() < 0.5; interpolate(n, up, 1); settimer(func sounds.pulse("lever", 1), up ? 0.97 : 0);
 };
 
 controls.startEngine = func(v = 1) pts.Start.button.setValue(v ? 1 : 0);

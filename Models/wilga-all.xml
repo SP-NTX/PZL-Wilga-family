@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <PropertyList>
  <model><name>wilga</name><path>wilga.xml</path></model>
  <model><name>wilga-glass</name><path>wilga-glass.xml</path></model>

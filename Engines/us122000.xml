@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <propeller name="US-122000">
  <ixx unit="KG*M2">7.80</ixx><diameter unit="M">2.65</diameter><numblades>2</numblades><gearratio>1.2706</gearratio>
  <minpitch>11.0</minpitch><maxpitch>27.5</maxpitch><minrpm>1062.5</minrpm><maxrpm>1849.5</maxrpm><constspeed>1</constspeed>

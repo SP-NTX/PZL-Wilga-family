@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <system name="wilga-controls">
  <channel name="wilga-controls">
   <fcs_function name="systems/controls/free-aileron"><function><product><difference><value>1</value><max><gt><property>/controls/ground/clamps</property><value>0.9</value></gt><property>/controls/ground/clamp-left</property><property>/controls/ground/clamp-right</property></max></difference><difference><value>1</value><product><value>0.8</value><property>/systems/damage/controls</property></product></difference></product></function></fcs_function>

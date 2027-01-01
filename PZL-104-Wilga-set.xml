@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <PropertyList include="Models/wilga-rest.xml">
   <sim>
     <description>PZL-104 Wilga 35A</description>
@@ -6,12 +7,12 @@
     <author>SP-NTX, POLSKY1, ADAMEQ11, FlightGear Polska Contributors</author>
     <authors><author><name>SP-NTX</name></author><author><name>POLSKY1</name></author><author><name>ADAMEQ11</name></author><author><name>FlightGear Polska Contributors</name></author></authors>
     <previews><preview n="0"><type>exterior</type><splash type="bool">true</splash><path>Splash/splash1.jpg</path></preview><preview n="1"><type>exterior</type><splash type="bool">true</splash><path>Splash/splash2.jpg</path></preview><preview n="2"><type>exterior</type><splash type="bool">true</splash><path>Splash/splash3.jpg</path></preview><preview n="3"><type>exterior</type><splash type="bool">true</splash><path>Splash/splash4.jpg</path></preview></previews>
-    <aircraft-version>0.14</aircraft-version>
+    <aircraft-version>0.15</aircraft-version>
     <flight-model>jsb</flight-model>
     <aero>PZL-104-Wilga</aero>
     <minimum-fg-version>2024.1.8</minimum-fg-version>
     <rating><FDM type="int">4</FDM><systems type="int">5</systems><cockpit type="int">5</cockpit><model type="int">4</model></rating>
-    <model n="0"><path>Aircraft/PZL-Wilga-family/Models/wilga-all.xml</path><wilga><cabin-heat type="double">0</cabin-heat><red-handle type="double">0</red-handle><visor-p type="double">0</visor-p><visor-s type="double">0</visor-s><skis-down type="double">0</skis-down></wilga><map><default_exit><x-offset-m type="float">2.9</x-offset-m><y-offset-m type="float">-1.5</y-offset-m></default_exit></map></model>
+    <model n="0"><path>Aircraft/PZL-Wilga-family/Models/wilga-all.xml</path><wilga><cabin-heat type="double">0</cabin-heat><red-handle type="double">0</red-handle><visor-p type="double">0</visor-p><visor-s type="double">0</visor-s><skis-down type="double">0</skis-down><overhead><stall-warner type="double">0</stall-warner></overhead></wilga><map><default_exit><x-offset-m type="float">2.9</x-offset-m><y-offset-m type="float">-1.5</y-offset-m></default_exit></map></model>
     <systems>
       <path>Aircraft/PZL-Wilga-family/Systems/systems.xml</path>
       <electrical><path></path></electrical>
@@ -89,7 +90,7 @@
     <fuel><cock type="double">0</cock><primer type="double">0</primer></fuel>
     <clock><stopwatch type="double">0</stopwatch></clock>
     <ground>
-      <chocks type="double">0</chocks><ropes type="double">0</ropes><clamps type="double">0</clamps><chock-left type="double">0</chock-left><chock-right type="double">0</chock-right><rope-left type="double">0</rope-left><rope-right type="double">0</rope-right><rope-tail type="double">0</rope-tail><clamp-left type="double">0</clamp-left><clamp-right type="double">0</clamp-right><clamp-elevator type="double">0</clamp-elevator><clamp-rudder type="double">0</clamp-rudder><pitot-cover type="double">0</pitot-cover><canvas type="double">0</canvas><drain-left type="double">0</drain-left><drain-right type="double">0</drain-right><drain-filter type="double">0</drain-filter><drain-air type="double">0</drain-air><sweep type="double">0</sweep><wipe type="double">0</wipe><repair type="double">0</repair><frosted type="double">0</frosted><refuelled type="double">0</refuelled><water-left-l type="double">0</water-left-l><water-right-l type="double">0</water-right-l><air-water-l type="double">0</air-water-l><damage type="double">1</damage>
+      <oil-hatch type="double">0</oil-hatch><oil-stick type="double">0</oil-stick><oil-cap type="double">0</oil-cap><oil-wet-l type="double">0</oil-wet-l><chocks type="double">0</chocks><ropes type="double">0</ropes><clamps type="double">0</clamps><chock-left type="double">0</chock-left><chock-right type="double">0</chock-right><rope-left type="double">0</rope-left><rope-right type="double">0</rope-right><rope-tail type="double">0</rope-tail><clamp-left type="double">0</clamp-left><clamp-right type="double">0</clamp-right><clamp-elevator type="double">0</clamp-elevator><clamp-rudder type="double">0</clamp-rudder><pitot-cover type="double">0</pitot-cover><canvas type="double">0</canvas><drain-left type="double">0</drain-left><drain-right type="double">0</drain-right><drain-filter type="double">0</drain-filter><drain-air type="double">0</drain-air><sweep type="double">0</sweep><wipe type="double">0</wipe><repair type="double">0</repair><frosted type="double">0</frosted><refuelled type="double">0</refuelled><water-left-l type="double">0</water-left-l><water-right-l type="double">0</water-right-l><air-water-l type="double">0</air-water-l><damage type="double">1</damage>
     </ground>
     <senses><eye type="bool" userarchive="y">true</eye><sight type="bool" userarchive="y">true</sight></senses>
     <tow><gliders type="double">0</gliders><hook-up type="double">0</hook-up></tow>
@@ -117,7 +118,13 @@
       <kr-85 type="bool">false</kr-85>
       <ky-195b type="bool">false</ky-195b>
       <r-860 type="bool">false</r-860>
+      <king-radios type="bool" userarchive="y">true</king-radios>
+      <stall-warner type="bool" userarchive="y">true</stall-warner>
     </equipment>
+    <radio>
+      <com-mode type="double">1</com-mode><com-b type="double">0</com-b><com-a-mhz type="double">118</com-a-mhz><com-a-step type="double">0</com-a-step><com-b-mhz type="double">121</com-b-mhz><com-b-step type="double">20</com-b-step>
+      <adf-mode type="double">1</adf-mode><adf-hundreds type="double">3</adf-hundreds><adf-tens type="double">7</adf-tens><adf-ones type="double">9</adf-ones><adf-card-deg type="double">0</adf-card-deg>
+    </radio>
   </controls>
   <systems>
     <acconfig>
@@ -180,13 +187,14 @@
     <water><left-l type="double">0</left-l><right-l type="double">0</right-l><filter-l type="double">0</filter-l><share type="double">0</share><blocked type="double">0</blocked><air-l type="double">0</air-l><air-frozen type="double">0</air-frozen></water>
     <cabin><temp-degc type="double">15</temp-degc><fog-norm type="double">0</fog-norm><frost-norm type="double">0</frost-norm></cabin>
     <damage><load-g type="double">0</load-g><sink-ms type="double">0</sink-ms><strain type="double">0</strain><shake type="double">0</shake><leg-left type="double">0</leg-left><leg-right type="double">0</leg-right><leg-tail type="double">0</leg-tail><propeller type="double">0</propeller><wing type="double">0</wing><flaps type="double">0</flaps><controls type="double">0</controls><crashed type="double">0</crashed><any type="double">0</any></damage>
-    <stall><buffet type="double">0</buffet></stall>
+    <stall><buffet type="double">0</buffet><vane type="double">0</vane><warning type="double">0</warning></stall>
     <senses><g type="double">1</g><eye-x-mm type="double">0</eye-x-mm><eye-y-mm type="double">0</eye-y-mm><eye-z-mm type="double">0</eye-z-mm><tunnel type="double">0</tunnel><black type="double">0</black><red type="double">0</red></senses>
-    <sound><touch-level type="double">0</touch-level><out-wind type="double">0</out-wind><in-wind type="double">0</in-wind><pitch-wind type="double">1</pitch-wind><in-roll type="double">0</in-roll><pitch-roll type="double">1</pitch-roll><in-buffet type="double">0</in-buffet><in-gyro type="double">0</in-gyro><pitch-gyro type="double">1</pitch-gyro><out-air type="double">0</out-air><in-air type="double">0</in-air><pitch-air type="double">1</pitch-air><event-click type="double">0</event-click><event-lever type="double">0</event-lever><event-primer type="double">0</event-primer><event-door type="double">0</event-door><event-touch type="double">0</event-touch><event-bang type="double">0</event-bang><event-cooling type="double">0</event-cooling><miss type="double">0</miss><pitch-miss type="double">1</pitch-miss><in-rain type="double">0</in-rain><event-crash type="double">0</event-crash><event-crunch type="double">0</event-crunch><event-step type="double">0</event-step><event-wood type="double">0</event-wood><event-cloth type="double">0</event-cloth>
+    <sound><in-bell type="double">0</in-bell><in-tone type="double">0</in-tone><in-hiss type="double">0</in-hiss><touch-level type="double">0</touch-level><out-wind type="double">0</out-wind><in-wind type="double">0</in-wind><pitch-wind type="double">1</pitch-wind><in-roll type="double">0</in-roll><pitch-roll type="double">1</pitch-roll><in-buffet type="double">0</in-buffet><in-gyro type="double">0</in-gyro><pitch-gyro type="double">1</pitch-gyro><out-air type="double">0</out-air><in-air type="double">0</in-air><pitch-air type="double">1</pitch-air><event-click type="double">0</event-click><event-lever type="double">0</event-lever><event-primer type="double">0</event-primer><event-door type="double">0</event-door><event-pour type="double">0</event-pour><event-touch type="double">0</event-touch><event-bang type="double">0</event-bang><event-cooling type="double">0</event-cooling><miss type="double">0</miss><pitch-miss type="double">1</pitch-miss><in-rain type="double">0</in-rain><event-crash type="double">0</event-crash><event-crunch type="double">0</event-crunch><event-step type="double">0</event-step><event-wood type="double">0</event-wood><event-cloth type="double">0</event-cloth>
       <in-exhaust-600 type="double">0</in-exhaust-600><pitch-in-exhaust-600 type="double">1</pitch-in-exhaust-600><in-propeller-600 type="double">0</in-propeller-600><pitch-in-propeller-600 type="double">1</pitch-in-propeller-600><in-exhaust-1100 type="double">0</in-exhaust-1100><pitch-in-exhaust-1100 type="double">1</pitch-in-exhaust-1100><in-propeller-1100 type="double">0</in-propeller-1100><pitch-in-propeller-1100 type="double">1</pitch-in-propeller-1100><in-exhaust-1500 type="double">0</in-exhaust-1500><pitch-in-exhaust-1500 type="double">1</pitch-in-exhaust-1500><in-propeller-1500 type="double">0</in-propeller-1500><pitch-in-propeller-1500 type="double">1</pitch-in-propeller-1500><in-exhaust-2000 type="double">0</in-exhaust-2000><pitch-in-exhaust-2000 type="double">1</pitch-in-exhaust-2000><in-propeller-2000 type="double">0</in-propeller-2000><pitch-in-propeller-2000 type="double">1</pitch-in-propeller-2000><in-exhaust-2350 type="double">0</in-exhaust-2350><pitch-in-exhaust-2350 type="double">1</pitch-in-exhaust-2350><in-propeller-2350 type="double">0</in-propeller-2350><pitch-in-propeller-2350 type="double">1</pitch-in-propeller-2350><out-exhaust-600 type="double">0</out-exhaust-600><pitch-out-exhaust-600 type="double">1</pitch-out-exhaust-600><out-propeller-600 type="double">0</out-propeller-600><pitch-out-propeller-600 type="double">1</pitch-out-propeller-600><out-exhaust-1100 type="double">0</out-exhaust-1100><pitch-out-exhaust-1100 type="double">1</pitch-out-exhaust-1100><out-propeller-1100 type="double">0</out-propeller-1100><pitch-out-propeller-1100 type="double">1</pitch-out-propeller-1100><out-exhaust-1500 type="double">0</out-exhaust-1500><pitch-out-exhaust-1500 type="double">1</pitch-out-exhaust-1500><out-propeller-1500 type="double">0</out-propeller-1500><pitch-out-propeller-1500 type="double">1</pitch-out-propeller-1500><out-exhaust-2000 type="double">0</out-exhaust-2000><pitch-out-exhaust-2000 type="double">1</pitch-out-exhaust-2000><out-propeller-2000 type="double">0</out-propeller-2000><pitch-out-propeller-2000 type="double">1</pitch-out-propeller-2000><out-exhaust-2350 type="double">0</out-exhaust-2350><pitch-out-exhaust-2350 type="double">1</pitch-out-exhaust-2350><out-propeller-2350 type="double">0</out-propeller-2350><pitch-out-propeller-2350 type="double">1</pitch-out-propeller-2350></sound>
     <clock><flight-sec type="double">0</flight-sec><stopwatch-sec type="double">0</stopwatch-sec></clock>
     <gyros><horizon-supply type="double">0</horizon-supply><compass-supply type="double">0</compass-supply></gyros>
     <electrical><outputs><turn-coordinator type="double">0</turn-coordinator><adf type="double">0</adf><comm type="double">0</comm></outputs></electrical>
+    <radio><com-a type="double">118</com-a><com-b type="double">121.5</com-b><adf type="double">379</adf><com-a-tenth type="double">0</com-a-tenth><com-a-quarter type="double">0</com-a-quarter><com-b-tenth type="double">5</com-b-tenth><com-b-quarter type="double">0</com-b-quarter><com-amps type="double">0</com-amps><adf-amps type="double">0</adf-amps><com-glow type="double">0</com-glow><adf-glow type="double">0</adf-glow></radio>
     <gear>
       <leg-left-norm type="double">0</leg-left-norm>
       <leg-right-norm type="double">0</leg-right-norm>
@@ -200,6 +208,7 @@
     <acconfig><file>Aircraft/PZL-Wilga-family/Nasal/acconfig.nas</file></acconfig>
     <airframe><file>Aircraft/PZL-Wilga-family/Nasal/airframe.nas</file></airframe>
     <wilga><file>Aircraft/PZL-Wilga-family/Nasal/setup.nas</file></wilga>
+    <radio><file>Aircraft/PZL-Wilga-family/Nasal/radio.nas</file></radio>
     <sounds><file>Aircraft/PZL-Wilga-family/Nasal/sound.nas</file></sounds>
     <care><file>Aircraft/PZL-Wilga-family/Nasal/care.nas</file></care>
     <spots><file>Aircraft/PZL-Wilga-family/Nasal/spots.nas</file></spots>

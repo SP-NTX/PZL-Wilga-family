@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <PropertyList>
  <path>wilga-glass.ac</path>
  <effect>
@@ -14,7 +15,7 @@
   <property>sim/model/wilga/door-p</property>
   <interpolation>
    <entry><ind>0</ind><dep>0</dep></entry>
-   <entry><ind>1</ind><dep>-69.90085</dep></entry>
+   <entry><ind>1</ind><dep>-92.5</dep></entry>
   </interpolation>
   <center><x-m>2.42922</x-m><y-m>-0.59762</y-m><z-m>0.83727</z-m></center>
   <axis><x>0.96287</x><y>0.0253</y><z>-0.26877</z></axis>
@@ -26,7 +27,7 @@
   <property>sim/model/wilga/door-s</property>
   <interpolation>
    <entry><ind>0</ind><dep>0</dep></entry>
-   <entry><ind>1</ind><dep>69.90085</dep></entry>
+   <entry><ind>1</ind><dep>92.5</dep></entry>
   </interpolation>
   <center><x-m>2.42922</x-m><y-m>0.59762</y-m><z-m>0.83727</z-m></center>
   <axis><x>0.96287</x><y>-0.0253</y><z>-0.26877</z></axis>
@@ -45,7 +46,7 @@
   <property>sim/model/wilga/visor-p</property>
   <interpolation>
    <entry><ind>0</ind><dep>0</dep></entry>
-   <entry><ind>1</ind><dep>-65.89015</dep></entry>
+   <entry><ind>1</ind><dep>53.9</dep></entry>
   </interpolation>
   <center><x-m>1.78364</x-m><y-m>-0.405</y-m><z-m>0.96444</z-m></center>
   <axis><x>0</x><y>-1</y><z>0</z></axis>
@@ -56,7 +57,7 @@
   <property>sim/model/wilga/visor-s</property>
   <interpolation>
    <entry><ind>0</ind><dep>0</dep></entry>
-   <entry><ind>1</ind><dep>-65.89015</dep></entry>
+   <entry><ind>1</ind><dep>53.9</dep></entry>
   </interpolation>
   <center><x-m>1.78364</x-m><y-m>0.405</y-m><z-m>0.96444</z-m></center>
   <axis><x>0</x><y>-1</y><z>0</z></axis>
@@ -114,7 +115,7 @@
  <animation>
   <type>select</type>
   <object-name>panel_nav_ark9_glass_dial</object-name>
-  <condition><equals><property>sim/model/wilga/panel/nav</property><value>ark9</value></equals></condition>
+  <condition><and><equals><property>sim/model/wilga/panel/nav</property><value>ark9</value></equals><not><property>controls/equipment/king-radios</property></not></and></condition>
  </animation>
  <animation>
   <type>select</type>
@@ -211,6 +212,16 @@
   <type>pick</type>
   <object-name>opt_sun_visors__visor_s_glass_green</object-name>
   <action><button>0</button><repeatable>false</repeatable><binding><condition><property>sim/current-view/internal</property></condition><command>property-cycle</command><property>sim/model/wilga/visor-s</property><value type="double">0</value><value type="double">0.35</value><value type="double">0.7</value><value type="double">1</value></binding></action><action><button>3</button><repeatable>false</repeatable><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>sim/model/wilga/visor-s</property><step>0.05</step><min>0</min><max>1</max></binding></action><action><button>4</button><repeatable>false</repeatable><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>sim/model/wilga/visor-s</property><step>-0.05</step><min>0</min><max>1</max></binding></action>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_king_glass</object-name>
+  <condition><property>controls/equipment/king-radios</property></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_king_glass_ki</object-name>
+  <condition><and><property>controls/equipment/king-radios</property><not-equals><property>sim/model/wilga/panel/nav</property><value>turn</value></not-equals></and></condition>
  </animation>
  <animation>
   <type>pick</type>

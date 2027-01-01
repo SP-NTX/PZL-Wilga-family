@@ -33,6 +33,7 @@ var masses = func {
 	pts.Airframe.maxKg.setValue(e[3].getValue("max-kg"));
 	pts.Airframe.fuelLimitL.setValue(e[3].getValue("fuel-limit-l"));
 	foreach (var k; keys(pts.Fitted)) pts.Fitted[k].setValue(e[3].getValue("equipment/" ~ k) ? 1 : 0);
+	if (pts.King.getValue()) { foreach (var k; ["ky-195b", "kr-85"]) pts.Fitted[k].setValue(1); foreach (var k; ["rs-6102", "arl-1601", "r-860"]) pts.Fitted[k].setValue(0); }
 	setprop(DLG ~ "airframe", e[1]);
 };
 var fuel = func(l) {
@@ -72,6 +73,8 @@ else {
 	if (find(pts.Airframe.key.getValue()) == nil) { print("Wilga: no airframe " ~ pts.Airframe.key.getValue() ~ ", taking " ~ list[0][0]); pts.Airframe.key.setValue(list[0][0]); }
 	if ((getprop(LOOK ~ "variant") or "") == "") setprop(LOOK ~ "variant", find(pts.Airframe.key.getValue())[3].getValue("look") or "standard");
 }
+
+setlistener(pts.King, func masses(), 0, 0);
 
 var follow = func(path, node, value = nil) setlistener(LOOK ~ path, func(n) node.setValue(value == nil ? (n.getValue() ? 1 : 0) : n.getValue() == value), 1, 0);
 follow("options/dual-controls", pts.Equipment.dualControls);

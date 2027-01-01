@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <PropertyList>
   <adf><name>adf</name><number>0</number></adf>
   <airspeed-indicator><name>airspeed-indicator</name><number>0</number><total-pressure>/systems/ice/line-inhg</total-pressure><static-pressure>/systems/static/pressure-inhg</static-pressure></airspeed-indicator>

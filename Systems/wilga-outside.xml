@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <system name="wilga-outside">
  <channel name="wilga-outside">
   <fcs_function name="systems/ground/standing"><function><and><gt><sum><property>gear/unit[0]/WOW</property><property>gear/unit[1]/WOW</property></sum><value>1.5</value></gt><lt><property>velocities/vg-fps</property><value>1.5</value></lt></and></function><output>/systems/ground/standing</output></fcs_function>

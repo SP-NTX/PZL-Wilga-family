@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <system name="wilga-tow">
  <channel name="wilga-tow">
   <fcs_function name="systems/tow/on"><function><and><gt><property>/controls/tow/gliders</property><value>0.5</value></gt><lt><property>/sim/model/wilga/red-handle</property><value>0.5</value></lt><or><gt><property>/controls/tow/hook-up</property><value>0.5</value></gt><and><gt><property>/systems/tow/attached</property><value>0.5</value></gt><lt><property>/systems/tow/pull-n</property><value>10500</value></lt></and></or></and></function><output>/systems/tow/attached</output></fcs_function>

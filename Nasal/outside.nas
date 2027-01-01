@@ -44,6 +44,28 @@ var leg = func(i, what) {
 	var c = (getprop("/fdm/jsbsim/gear/unit[" ~ i ~ "]/compression-ft") or 0) * 304.8;
 	care.say(sprintf("%s: %d mm down", what, c));
 };
+var OIL = 0.89;
+var oilLitres = func { return (getprop("/systems/engine/oil-kg") or 0) / OIL; };
+var oilPut = func(name, v, t) interpolate(G ~ "oil-" ~ name, v, t);
+var oilPart = func(name, t) {
+	if (!care.standing() or !stopped()) return;
+	var out = (getprop(G ~ "oil-" ~ name) or 0) < 0.5; if (name == "stick" and out) setprop(G ~ "oil-wet-l", math.min(16, oilLitres()));
+	oilPut(name, out, t); sounds.pulse("lever", 1);
+};
+var oilHatch = func {
+	if (!care.standing() or !stopped()) return;
+	if ((getprop(G ~ "oil-hatch") or 0) < 0.5) { oilPut("hatch", 1, 0.8); sounds.pulse("lever", 1); } else oilShut();
+};
+var oilShut = func {
+	if (!getprop(G ~ "oil-hatch")) return;
+	var wait = 0; foreach (var k; ["stick", "cap"]) if (getprop(G ~ "oil-" ~ k)) { oilPut(k, 0, 0.6); wait = 0.7; }
+	settimer(func { oilPut("hatch", 0, 0.6); settimer(func sounds.pulse("door", 1), 0.6); }, wait);
+};
+var oilPour = func {
+	if (!care.standing() or !stopped() or (getprop(G ~ "oil-cap") or 0) < 0.9) return;
+	var more = math.min(1, 16 - oilLitres()); if (more < 0.05) return;
+	setprop("/controls/load/oil-kg", getprop("/controls/load/oil-kg") + more * OIL); sounds.pulse("pour", 1);
+};
 var acts = {
 	chocks: func toggle("chocks"),
 	ropes: func toggle("ropes"),
@@ -57,6 +79,7 @@ var acts = {
 	drainLeft: func drainFuel("left", 0), drainRight: func drainFuel("right", 1), drainFilter: func drainFuel("filter", nil),
 	drainAir: func { if (!care.standing()) return; var ice = getprop(W ~ "air-frozen"); if (ice) { care.say("Frozen: warm the engine first"); return; } var l = getprop(W ~ "air-l") or 0; pulse("drain-air", 2); sounds.pulse("lever", 1); care.say(l > 0.003 ? sprintf("%d ml of water", l * 1000) : "Dry"); },
 	fuelLeft: func(l = 20) fill(0, l), fuelRight: func(l = 20) fill(1, l),
+	oilHatch: func oilHatch(), oilStick: func oilPart("stick", 0.9), oilCap: func oilPart("cap", 1.2), oilPour: func oilPour(),
 	oil: func { if (!care.standing() or !stopped()) return; var kg = getprop("/systems/engine/oil-kg"); if (kg < 11.5) { setprop("/controls/load/oil-kg", getprop("/controls/load/oil-kg") + 12 - kg); care.say(sprintf("Oil: %.1f kg, filled to 12", kg)); } else care.say(sprintf("Oil: %.1f kg", kg)); },
 	turn: func care.turn(4), plugs: func care.drain(), heater: func care.preheat(),
 	legLeft: func leg(0, "Left leg"), legRight: func leg(1, "Right leg"), legTail: func leg(2, "Tail wheel"),
@@ -66,7 +89,7 @@ var acts = {
 	wayLeft: func walker("p"), wayRight: func walker("s"), wipe: func wipe(),
 };
 var HINT = {chockLeft: "Chocks", chockRight: "Chocks", ropeLeft: "Tie-down", ropeRight: "Tie-down", ropeTail: "Tie-down", clampLeft: "Clamp", clampRight: "Clamp", clampElevator: "Clamp", clampRudder: "Clamp", pitotCover: "Pitot cover",
-	drainLeft: "Drain, left tank", drainRight: "Drain, right tank", drainFilter: "Drain, fuel filter", drainAir: "Drain, air bottles", oil: "Oil", plugs: "Lower plugs", heater: "Heater", battery: "Ground battery"};
+	drainLeft: "Drain, left tank", drainRight: "Drain, right tank", drainFilter: "Drain, fuel filter", drainAir: "Drain, air bottles", oil: "Oil", oilStick: "Dipstick", oilCap: "Oil cap", oilPour: "Add oil", plugs: "Lower plugs", heater: "Heater", battery: "Ground battery"};
 var litres = func(i) int((getprop("/consumables/fuel/tank[" ~ i ~ "]/level-lbs") or 0) / 0.7179 / 2.20462 + 0.5);
 var hint = func(k) k == "fuelLeft" ? sprintf("Left tank, %d l", litres(0)) : k == "fuelRight" ? sprintf("Right tank, %d l", litres(1)) : HINT[k];
 var use = func(id) { foreach (var s; spots.list) if (s[0] == id) { acts[s[1]](); return 1; } return 0; };
@@ -77,6 +100,7 @@ var secure = func {
 	foreach (var k; ["chocks", "ropes", "clamps", "pitot-cover", "canvas"]) put(k, 1); save(); return 1;
 };
 var ready = func(quiet = 0) {
+	oilShut();
 	foreach (var k; ["ropes", "clamps", "pitot-cover", "canvas"]) put(k, 0);
 	foreach (var k; ["drain-left", "drain-right", "drain-filter", "drain-air", "sweep"]) pulse(k, 3);
 };
@@ -92,6 +116,7 @@ var morningTimer = maketimer(3, func morning()); morningTimer.singleShot = 1;
 var reset = func {
 	told = {}; watchTimer.stop(); morningTimer.stop();
 	foreach (var k; ["ropes", "clamps", "pitot-cover", "canvas", "drain-left", "drain-right", "drain-filter", "drain-air", "sweep", "wipe", "repair", "frosted", "refuelled", "water-left-l", "water-right-l", "air-water-l"]) setprop(G ~ k, 0);
+	foreach (var k; ["oil-hatch", "oil-stick", "oil-cap", "oil-wet-l"]) setprop(G ~ k, 0);
 	setprop(G ~ "chocks", spots.gear); watchTimer.start(); morningTimer.start();
 };
 var morning = func {
@@ -106,7 +131,7 @@ var morning = func {
 	if (spots.gear and old("secured") > 0.9) foreach (var k; ["ropes", "clamps", "pitot-cover", "canvas"]) setprop(G ~ k, 1);
 	if (t < -1) pulse("frosted", 2);
 };
-setlistener("/systems/engine/running", func(n) { if (!n.getValue() and getprop("/systems/core/wow-any") and (getprop("/systems/engine/rpm") or 0) > 60) settimer(save, 1); }, 0, 0);
+setlistener("/systems/engine/running", func(n) { if (n.getValue()) oilShut(); if (!n.getValue() and getprop("/systems/core/wow-any") and (getprop("/systems/engine/rpm") or 0) > 60) settimer(save, 1); }, 0, 0);
 
 var SHARE = {"overcast": 1, "broken": 0.7, "scattered": 0.35, "few": 0.15};
 var clouds = func {

@@ -64,7 +64,7 @@ var Electric = {
 var Fail = {};
 foreach (var k; ["engine", "oil-pressure", "fuel-pump", "generator", "magneto-left", "spark-plugs", "cylinder", "oil-leak"]) Fail[k] = node("/controls/failures/" ~ k);
 var Switches = [];
-foreach (var k; ["gyro-compass", "horizon", "turn-indicator", "radio", "adf", "wiper", "oil-pressure", "fuel-pressure", "temperatures", "cabin-light", "ceiling-lamp", "panel-light", "uv-dimmer", "uv-dimmer[1]", "voltmeter-press"]) append(Switches, node("/sim/model/wilga/overhead/" ~ k));
+foreach (var k; ["gyro-compass", "horizon", "turn-indicator", "radio", "adf", "wiper", "stall-warner", "oil-pressure", "fuel-pressure", "temperatures", "cabin-light", "ceiling-lamp", "panel-light", "uv-dimmer", "uv-dimmer[1]", "voltmeter-press"]) append(Switches, node("/sim/model/wilga/overhead/" ~ k));
 foreach (var k; ["/controls/electric/external", "/controls/engine/drain", "/controls/engine/repair", "/controls/engine/extinguisher", "/controls/engine/upper-shutters", "/controls/clock/stopwatch", "/controls/tow/gliders", "/controls/tow/hook-up", "/controls/lighting/beacon", "/controls/lighting/nav-lights", "/controls/lighting/landing-lights", "/controls/anti-ice/pitot-heat", "/sim/model/wilga/cabin-heat", "/sim/model/wilga/red-handle", "/sim/model/wilga/door-p", "/sim/model/wilga/door-s"]) append(Switches, node(k));
 var Airframe = {
 	key: node("/systems/airframe/key"),
@@ -92,5 +92,10 @@ var Equipment = {
 	gb1: node("/controls/equipment/gb-1"),
 	ark9: node("/controls/equipment/ark-9"),
 };
+var King = node("/controls/equipment/king-radios");
+var Radio = {};
+foreach (var k; ["com-mode", "com-b", "com-a-mhz", "com-a-step", "com-b-mhz", "com-b-step", "adf-mode", "adf-hundreds", "adf-tens", "adf-ones", "adf-card-deg"]) Radio[k] = node("/controls/radio/" ~ k);
+var RadioShown = {};
+foreach (var k; ["com-a", "com-b", "adf", "com-a-tenth", "com-a-quarter", "com-b-tenth", "com-b-quarter"]) RadioShown[k] = node("/systems/radio/" ~ k);
 var Fitted = {};
 foreach (var k; ["rs-6102", "arl-1601", "kr-85", "ky-195b", "r-860"]) Fitted[k] = node("/controls/equipment/" ~ k);

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <PropertyList><name>wilga</name><modal>false</modal><layout>vbox</layout><default-padding>4</default-padding>
 <text><row>0</row><col>0</col><halign>center</halign><label>Wilga: variant, paint, instruments, equipment</label></text>
 <hrule/>

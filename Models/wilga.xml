@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <PropertyList>
  <path>wilga.gltf</path>
  <animation>
@@ -139,7 +140,7 @@
   <property>sim/model/wilga/door-p</property>
   <interpolation>
    <entry><ind>0</ind><dep>0</dep></entry>
-   <entry><ind>1</ind><dep>-69.90085</dep></entry>
+   <entry><ind>1</ind><dep>-92.5</dep></entry>
   </interpolation>
   <center><x-m>2.42922</x-m><y-m>-0.59762</y-m><z-m>0.83727</z-m></center>
   <axis><x>0.96287</x><y>0.0253</y><z>-0.26877</z></axis>
@@ -153,7 +154,7 @@
   <property>sim/model/wilga/door-s</property>
   <interpolation>
    <entry><ind>0</ind><dep>0</dep></entry>
-   <entry><ind>1</ind><dep>69.90085</dep></entry>
+   <entry><ind>1</ind><dep>92.5</dep></entry>
   </interpolation>
   <center><x-m>2.42922</x-m><y-m>0.59762</y-m><z-m>0.83727</z-m></center>
   <axis><x>0.96287</x><y>-0.0253</y><z>-0.26877</z></axis>
@@ -1320,7 +1321,7 @@
    <entry><ind>0</ind><dep>-20.05352</dep></entry>
    <entry><ind>1</ind><dep>22.91831</dep></entry>
   </interpolation>
-  <center><x-m>1.665</x-m><y-m>-0.548</y-m><z-m>0.095</z-m></center>
+  <center><x-m>1.616</x-m><y-m>-0.548</y-m><z-m>0.2</z-m></center>
   <axis><x>0</x><y>-1</y><z>0</z></axis>
  </animation>
  <animation>
@@ -1331,7 +1332,7 @@
    <entry><ind>-1</ind><dep>-126.05071</dep></entry>
    <entry><ind>1</ind><dep>126.05071</dep></entry>
   </interpolation>
-  <center><x-m>1.69</x-m><y-m>-0.542</y-m><z-m>-0.01</z-m></center>
+  <center><x-m>1.675</x-m><y-m>-0.542</y-m><z-m>0.185</z-m></center>
   <axis><x>0</x><y>-1</y><z>0</z></axis>
  </animation>
  <animation>
@@ -1654,7 +1655,7 @@
   <property>sim/model/wilga/visor-p</property>
   <interpolation>
    <entry><ind>0</ind><dep>0</dep></entry>
-   <entry><ind>1</ind><dep>-65.89015</dep></entry>
+   <entry><ind>1</ind><dep>53.9</dep></entry>
   </interpolation>
   <center><x-m>1.78364</x-m><y-m>-0.405</y-m><z-m>0.96444</z-m></center>
   <axis><x>0</x><y>-1</y><z>0</z></axis>
@@ -1665,7 +1666,7 @@
   <property>sim/model/wilga/visor-s</property>
   <interpolation>
    <entry><ind>0</ind><dep>0</dep></entry>
-   <entry><ind>1</ind><dep>-65.89015</dep></entry>
+   <entry><ind>1</ind><dep>53.9</dep></entry>
   </interpolation>
   <center><x-m>1.78364</x-m><y-m>0.405</y-m><z-m>0.96444</z-m></center>
   <axis><x>0</x><y>-1</y><z>0</z></axis>
@@ -1805,7 +1806,7 @@
   <object-name>panel_nav_ark9_dial</object-name>
   <object-name>nav_ark9_bearing_cabin</object-name>
   <object-name>nav_ark9_bearing_lume</object-name>
-  <condition><equals><property>sim/model/wilga/panel/nav</property><value>ark9</value></equals></condition>
+  <condition><and><equals><property>sim/model/wilga/panel/nav</property><value>ark9</value></equals><not><property>controls/equipment/king-radios</property></not></and></condition>
  </animation>
  <animation>
   <type>select</type>
@@ -1970,12 +1971,12 @@
   <type>select</type>
   <object-name>opt_radio__body_cabin</object-name>
   <object-name>opt_radio__body_panel</object-name>
-  <condition><property>sim/model/wilga/options/radio</property></condition>
+  <condition><and><property>sim/model/wilga/options/radio</property><not><property>controls/equipment/king-radios</property></not></and></condition>
  </animation>
  <animation>
   <type>select</type>
   <object-name>panel_nav_blank_cabin</object-name>
-  <condition><equals><property>sim/model/wilga/panel/nav</property><value>blank</value></equals></condition>
+  <condition><and><equals><property>sim/model/wilga/panel/nav</property><value>blank</value></equals><not><property>controls/equipment/king-radios</property></not></and></condition>
  </animation>
  <animation>
   <type>select</type>
@@ -4872,6 +4873,750 @@
   <hovered><binding><command>update-hover</command></binding></hovered>
  </animation>
  <animation>
+  <type>rotate</type>
+  <object-name>own_trim_pointer</object-name>
+  <property>controls/flight/elevator-trim</property>
+  <interpolation><entry><ind>-1</ind><dep>-28.0</dep></entry><entry><ind>0</ind><dep>-13.0</dep></entry><entry><ind>1</ind><dep>28.0</dep></entry></interpolation>
+  <center><x-m>1.55799</x-m><y-m>-0.60802</y-m><z-m>0.08511</z-m></center>
+  <axis><x>-0.07650</x><y>-0.99699</y><z>-0.01233</z></axis>
+ </animation>
+ <animation>
+  <type>pbr</type>
+  <object-name>own_trim_plate</object-name>
+  <object-name>own_trim_pointer</object-name>
+  <object-name>own_post_tubes</object-name>
+  <object-name>own_quarter_bars</object-name>
+  <object-name>own_vent_rings</object-name>
+  <object-name>own_supports</object-name>
+  <object-name>own_clips</object-name>
+  <emissive-factor><red><property>systems/lights/cabin-glow</property><scale>1.000</scale></red><green><property>systems/lights/cabin-glow</property><scale>0.860</scale></green><blue><property>systems/lights/cabin-glow</property><scale>0.620</scale></blue></emissive-factor>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>over_sw_r7_cabin</object-name>
+  <property>sim/model/wilga/overhead/stall-warner</property>
+  <interpolation>
+   <entry><ind>0</ind><dep>0</dep></entry>
+   <entry><ind>1</ind><dep>54.00127</dep></entry>
+  </interpolation>
+  <center><x-m>1.90675</x-m><y-m>-0.21125</y-m><z-m>0.99141</z-m></center>
+  <axis><x>0</x><y>-1</y><z>0</z></axis>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>over_sw_r7_cabin</object-name>
+  <action><button>0</button><repeatable>false</repeatable><binding><condition><property>sim/current-view/internal</property></condition><command>property-cycle</command><property>sim/model/wilga/overhead/stall-warner</property><value type="double">0</value><value type="double">1</value></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-over_sw_r7_cabin</tooltip-id><label>Stall warner: %s</label><mapping>on-off</mapping><property>sim/model/wilga/overhead/stall-warner</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pbr</type>
+  <object-name>own_stall_lens</object-name>
+  <emissive-factor><red><property>systems/stall/warning</property><scale>3</scale></red><green><property>systems/stall/warning</property><scale>1</scale></green><blue><property>systems/stall/warning</property><scale>1</scale></blue></emissive-factor>
+ </animation>
+ <animation>
+  <type>pbr</type>
+  <object-name>own_stall_lamp</object-name>
+  <object-name>own_stall_collar</object-name>
+  <emissive-factor><red><property>systems/lights/panel-glow</property><scale>1</scale></red><green><property>systems/lights/panel-glow</property><scale>0.86</scale></green><blue><property>systems/lights/panel-glow</property><scale>0.62</scale></blue></emissive-factor>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_stall_lamp</object-name>
+  <object-name>own_stall_lens</object-name>
+  <object-name>own_stall_collar</object-name>
+  <object-name>over_sw_r7_cabin</object-name>
+  <condition><property>controls/equipment/stall-warner</property></condition>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ky_outer_a</object-name>
+  <property>controls/radio/com-a-mhz</property>
+  <factor>-20.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.594600</x-m><y-m>0.260670</y-m><z-m>0.411031</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ky_inner_a</object-name>
+  <property>controls/radio/com-a-step</property>
+  <factor>-36.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.594600</x-m><y-m>0.260670</y-m><z-m>0.411031</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ky_outer_b</object-name>
+  <property>controls/radio/com-b-mhz</property>
+  <factor>-20.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.594600</x-m><y-m>0.336770</y-m><z-m>0.411031</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ky_inner_b</object-name>
+  <property>controls/radio/com-b-step</property>
+  <factor>-36.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.594600</x-m><y-m>0.336770</y-m><z-m>0.411031</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ky_lever_a</object-name>
+  <property>controls/radio/com-mode</property>
+  <factor>-27.00000</factor><offset-deg>27.00000</offset-deg>
+  <center><x-m>1.594600</x-m><y-m>0.260670</y-m><z-m>0.411031</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ky_lever_b</object-name>
+  <property>controls/radio/com-b</property>
+  <factor>-32.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.594600</x-m><y-m>0.336770</y-m><z-m>0.411031</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ky_vol</object-name>
+  <property>instrumentation/comm/volume</property>
+  <factor>-270.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.597282</x-m><y-m>0.223370</y-m><z-m>0.389195</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ky_drum_mhz_a</object-name>
+  <property>controls/radio/com-a-mhz</property>
+  <factor>-20.00000</factor><offset-deg>2360.00000</offset-deg>
+  <center><x-m>1.564371</x-m><y-m>0.207170</y-m><z-m>0.419410</z-m></center>
+  <axis><x>0.000000</x><y>1.000000</y><z>0.000000</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ky_drum_dot_a</object-name>
+  <property>systems/radio/com-a-tenth</property>
+  <factor>-36.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.575745</x-m><y-m>0.207170</y-m><z-m>0.420806</z-m></center>
+  <axis><x>0.000000</x><y>1.000000</y><z>0.000000</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ky_drum_quarter_a</object-name>
+  <property>systems/radio/com-a-quarter</property>
+  <factor>-45.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.578588</x-m><y-m>0.207170</y-m><z-m>0.421155</z-m></center>
+  <axis><x>0.000000</x><y>1.000000</y><z>0.000000</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ky_drum_mhz_b</object-name>
+  <property>controls/radio/com-b-mhz</property>
+  <factor>-20.00000</factor><offset-deg>2360.00000</offset-deg>
+  <center><x-m>1.564371</x-m><y-m>0.207170</y-m><z-m>0.419410</z-m></center>
+  <axis><x>0.000000</x><y>1.000000</y><z>0.000000</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ky_drum_dot_b</object-name>
+  <property>systems/radio/com-b-tenth</property>
+  <factor>-36.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.575745</x-m><y-m>0.207170</y-m><z-m>0.420806</z-m></center>
+  <axis><x>0.000000</x><y>1.000000</y><z>0.000000</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ky_drum_quarter_b</object-name>
+  <property>systems/radio/com-b-quarter</property>
+  <factor>-45.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.578588</x-m><y-m>0.207170</y-m><z-m>0.421155</z-m></center>
+  <axis><x>0.000000</x><y>1.000000</y><z>0.000000</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_kr_drum_hun</object-name>
+  <property>controls/radio/adf-hundreds</property>
+  <factor>-22.50000</factor><offset-deg>45.00000</offset-deg>
+  <center><x-m>1.575587</x-m><y-m>0.207170</y-m><z-m>0.351571</z-m></center>
+  <axis><x>0.000000</x><y>1.000000</y><z>0.000000</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_kr_drum_ten</object-name>
+  <property>controls/radio/adf-tens</property>
+  <factor>-36.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.584117</x-m><y-m>0.207170</y-m><z-m>0.352618</z-m></center>
+  <axis><x>0.000000</x><y>1.000000</y><z>0.000000</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_kr_drum_unit</object-name>
+  <property>controls/radio/adf-ones</property>
+  <factor>-36.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.584117</x-m><y-m>0.207170</y-m><z-m>0.352618</z-m></center>
+  <axis><x>0.000000</x><y>1.000000</y><z>0.000000</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_kr_outer_a</object-name>
+  <property>controls/radio/adf-hundreds</property>
+  <factor>-24.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.602766</x-m><y-m>0.262670</y-m><z-m>0.344531</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_kr_inner_a</object-name>
+  <property>controls/radio/adf-tens</property>
+  <factor>-36.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.602766</x-m><y-m>0.262670</y-m><z-m>0.344531</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_kr_outer_b</object-name>
+  <property>controls/radio/adf-ones</property>
+  <factor>-36.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.602766</x-m><y-m>0.337170</y-m><z-m>0.344531</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_kr_inner_b</object-name>
+  <property>controls/radio/adf-ones</property>
+  <factor>-36.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.602766</x-m><y-m>0.337170</y-m><z-m>0.344531</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_kr_mode</object-name>
+  <property>controls/radio/adf-mode</property>
+  <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>1</ind><dep>-33</dep></entry><entry><ind>2</ind><dep>-67</dep></entry><entry><ind>3</ind><dep>-100</dep></entry></interpolation>
+  <center><x-m>1.600938</x-m><y-m>0.223570</y-m><z-m>0.359419</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_kr_vol</object-name>
+  <property>instrumentation/adf/volume-norm</property>
+  <factor>-270.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.604716</x-m><y-m>0.223770</y-m><z-m>0.328650</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_indicator_card</object-name>
+  <property>controls/radio/adf-card-deg</property>
+  <factor>1.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.579331</x-m><y-m>-0.079590</y-m><z-m>0.453336</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_indicator_needle</object-name>
+  <property>instrumentation/adf/indicated-bearing-deg</property>
+  <factor>-1.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.579331</x-m><y-m>-0.079590</y-m><z-m>0.453336</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_king_ki_hdg</object-name>
+  <property>controls/radio/adf-card-deg</property>
+  <factor>-3.00000</factor><offset-deg>0.00000</offset-deg>
+  <center><x-m>1.583535</x-m><y-m>-0.049090</y-m><z-m>0.419093</z-m></center>
+  <axis><x>0.992546</x><y>0.000000</y><z>0.121869</z></axis>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_king_ky_outer_a</object-name>
+  <action><button>0</button><button>3</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/com-a-mhz</property><step>1</step><min>118</min><max>136</max><wrap>true</wrap></binding></action>
+  <action><button>1</button><button>4</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/com-a-mhz</property><step>-1</step><min>118</min><max>136</max><wrap>true</wrap></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-king-ky_outer_a</tooltip-id><label>COMM A: %.3f</label><property>systems/radio/com-a</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_king_ky_inner_a</object-name>
+  <action><button>0</button><button>3</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/com-a-step</property><step>1</step><min>0</min><max>40</max><wrap>true</wrap></binding></action>
+  <action><button>1</button><button>4</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/com-a-step</property><step>-1</step><min>0</min><max>40</max><wrap>true</wrap></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-king-ky_inner_a</tooltip-id><label>COMM A: %.3f</label><property>systems/radio/com-a</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_king_ky_outer_b</object-name>
+  <action><button>0</button><button>3</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/com-b-mhz</property><step>1</step><min>118</min><max>136</max><wrap>true</wrap></binding></action>
+  <action><button>1</button><button>4</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/com-b-mhz</property><step>-1</step><min>118</min><max>136</max><wrap>true</wrap></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-king-ky_outer_b</tooltip-id><label>COMM B: %.3f</label><property>systems/radio/com-b</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_king_ky_inner_b</object-name>
+  <action><button>0</button><button>3</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/com-b-step</property><step>1</step><min>0</min><max>40</max><wrap>true</wrap></binding></action>
+  <action><button>1</button><button>4</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/com-b-step</property><step>-1</step><min>0</min><max>40</max><wrap>true</wrap></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-king-ky_inner_b</tooltip-id><label>COMM B: %.3f</label><property>systems/radio/com-b</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_king_ky_lever_a</object-name>
+  <action><button>0</button><repeatable>false</repeatable><binding><condition><property>sim/current-view/internal</property></condition><command>property-cycle</command><property>controls/radio/com-mode</property><value type="double">0</value><value type="double">1</value><value type="double">2</value></binding></action>
+  <action><button>3</button><repeatable>false</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/com-mode</property><step>1</step><min>0</min><max>2</max><wrap>false</wrap></binding></action>
+  <action><button>1</button><button>4</button><repeatable>false</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/com-mode</property><step>-1</step><min>0</min><max>2</max><wrap>false</wrap></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-king-ky_lever_a</tooltip-id><label>%s</label><mapping>nasal</mapping><script>var n = ["OFF", "ON", "TEST"]; return n[math.max(0, math.min(size(n) - 1, int(arg[0] + 0.5)))];</script><property>controls/radio/com-mode</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_king_ky_lever_b</object-name>
+  <action><button>0</button><repeatable>false</repeatable><binding><condition><property>sim/current-view/internal</property></condition><command>property-cycle</command><property>controls/radio/com-b</property><value type="double">0</value><value type="double">1</value></binding></action>
+  <action><button>3</button><repeatable>false</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/com-b</property><step>1</step><min>0</min><max>1</max><wrap>false</wrap></binding></action>
+  <action><button>1</button><button>4</button><repeatable>false</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/com-b</property><step>-1</step><min>0</min><max>1</max><wrap>false</wrap></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-king-ky_lever_b</tooltip-id><label>COMM %s</label><mapping>nasal</mapping><script>var n = ["A", "B"]; return n[math.max(0, math.min(size(n) - 1, int(arg[0] + 0.5)))];</script><property>controls/radio/com-b</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_king_ky_vol</object-name>
+  <action><button>0</button><button>3</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>instrumentation/comm/volume</property><step>0.05</step><min>0</min><max>1</max><wrap>false</wrap></binding></action>
+  <action><button>1</button><button>4</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>instrumentation/comm/volume</property><step>-0.05</step><min>0</min><max>1</max><wrap>false</wrap></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-king-ky_vol</tooltip-id><label>Volume: %d %%</label><mapping>percent</mapping><property>instrumentation/comm/volume</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_king_kr_outer_a</object-name>
+  <action><button>0</button><button>3</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/adf-hundreds</property><step>1</step><min>2</min><max>18</max><wrap>true</wrap></binding></action>
+  <action><button>1</button><button>4</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/adf-hundreds</property><step>-1</step><min>2</min><max>18</max><wrap>true</wrap></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-king-kr_outer_a</tooltip-id><label>ADF: %d</label><property>systems/radio/adf</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_king_kr_inner_a</object-name>
+  <action><button>0</button><button>3</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/adf-tens</property><step>1</step><min>0</min><max>10</max><wrap>true</wrap></binding></action>
+  <action><button>1</button><button>4</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/adf-tens</property><step>-1</step><min>0</min><max>10</max><wrap>true</wrap></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-king-kr_inner_a</tooltip-id><label>ADF: %d</label><property>systems/radio/adf</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_king_kr_outer_b</object-name>
+  <object-name>own_king_kr_inner_b</object-name>
+  <action><button>0</button><button>3</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/adf-ones</property><step>1</step><min>0</min><max>10</max><wrap>true</wrap></binding></action>
+  <action><button>1</button><button>4</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/adf-ones</property><step>-1</step><min>0</min><max>10</max><wrap>true</wrap></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-king-kr_outer_b</tooltip-id><label>ADF: %d</label><property>systems/radio/adf</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_king_kr_mode</object-name>
+  <action><button>0</button><repeatable>false</repeatable><binding><condition><property>sim/current-view/internal</property></condition><command>property-cycle</command><property>controls/radio/adf-mode</property><value type="double">0</value><value type="double">1</value><value type="double">2</value><value type="double">3</value></binding></action>
+  <action><button>3</button><repeatable>false</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/adf-mode</property><step>1</step><min>0</min><max>3</max><wrap>false</wrap></binding></action>
+  <action><button>1</button><button>4</button><repeatable>false</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/adf-mode</property><step>-1</step><min>0</min><max>3</max><wrap>false</wrap></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-king-kr_mode</tooltip-id><label>%s</label><mapping>nasal</mapping><script>var n = ["OFF", "ADF", "ANT", "BFO"]; return n[math.max(0, math.min(size(n) - 1, int(arg[0] + 0.5)))];</script><property>controls/radio/adf-mode</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_king_kr_vol</object-name>
+  <action><button>0</button><button>3</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>instrumentation/adf/volume-norm</property><step>0.05</step><min>0</min><max>1</max><wrap>false</wrap></binding></action>
+  <action><button>1</button><button>4</button><repeatable>true</repeatable><interval-sec>0.12</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>instrumentation/adf/volume-norm</property><step>-0.05</step><min>0</min><max>1</max><wrap>false</wrap></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-king-kr_vol</tooltip-id><label>Volume: %d %%</label><mapping>percent</mapping><property>instrumentation/adf/volume-norm</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_king_ki_hdg</object-name>
+  <action><button>0</button><button>3</button><repeatable>true</repeatable><interval-sec>0.03</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/adf-card-deg</property><step>1</step><min>0</min><max>360</max><wrap>true</wrap></binding></action>
+  <action><button>1</button><button>4</button><repeatable>true</repeatable><interval-sec>0.03</interval-sec><binding><condition><property>sim/current-view/internal</property></condition><command>property-adjust</command><property>controls/radio/adf-card-deg</property><step>-1</step><min>0</min><max>360</max><wrap>true</wrap></binding></action>
+  <hovered><binding><condition><property>sim/current-view/internal</property></condition><command>set-tooltip</command><tooltip-id>wilga-king-ki_hdg</tooltip-id><label>HDG: %d</label><property>controls/radio/adf-card-deg</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pbr</type>
+  <object-name>own_king_ky_drum_mhz_a</object-name>
+  <object-name>own_king_ky_drum_dot_a</object-name>
+  <object-name>own_king_ky_drum_quarter_a</object-name>
+  <object-name>own_king_ky_drum_mhz_b</object-name>
+  <object-name>own_king_ky_drum_dot_b</object-name>
+  <object-name>own_king_ky_drum_quarter_b</object-name>
+  <emissive-factor><red><property>systems/radio/com-glow</property><scale>1</scale></red><green><property>systems/radio/com-glow</property><scale>0.8</scale></green><blue><property>systems/radio/com-glow</property><scale>0.52</scale></blue></emissive-factor>
+ </animation>
+ <animation>
+  <type>pbr</type>
+  <object-name>own_king_kr_drum_hun</object-name>
+  <object-name>own_king_kr_drum_ten</object-name>
+  <object-name>own_king_kr_drum_unit</object-name>
+  <emissive-factor><red><property>systems/radio/adf-glow</property><scale>1</scale></red><green><property>systems/radio/adf-glow</property><scale>0.8</scale></green><blue><property>systems/radio/adf-glow</property><scale>0.52</scale></blue></emissive-factor>
+ </animation>
+ <animation>
+  <type>pbr</type>
+  <object-name>own_king_ky_outer_a</object-name>
+  <object-name>own_king_ky_inner_a</object-name>
+  <object-name>own_king_ky_outer_b</object-name>
+  <object-name>own_king_ky_inner_b</object-name>
+  <object-name>own_king_ky_vol</object-name>
+  <object-name>own_king_kr_outer_a</object-name>
+  <object-name>own_king_kr_inner_a</object-name>
+  <object-name>own_king_kr_outer_b</object-name>
+  <object-name>own_king_kr_inner_b</object-name>
+  <object-name>own_king_kr_mode</object-name>
+  <object-name>own_king_kr_vol</object-name>
+  <emissive-factor><red><property>systems/lights/panel-glow</property><scale>0.45</scale></red><green><property>systems/lights/panel-glow</property><scale>0.39</scale></green><blue><property>systems/lights/panel-glow</property><scale>0.28</scale></blue></emissive-factor>
+ </animation>
+ <animation>
+  <type>pbr</type>
+  <object-name>own_king_radios</object-name>
+  <object-name>own_king_ky_lever_a</object-name>
+  <object-name>own_king_ky_lever_b</object-name>
+  <object-name>own_king_indicator</object-name>
+  <object-name>own_king_indicator_card</object-name>
+  <object-name>own_king_indicator_needle</object-name>
+  <object-name>own_king_ki_hdg</object-name>
+  <emissive-factor><red><property>systems/lights/panel-glow</property><scale>1</scale></red><green><property>systems/lights/panel-glow</property><scale>0.86</scale></green><blue><property>systems/lights/panel-glow</property><scale>0.62</scale></blue></emissive-factor>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_king_radios</object-name>
+  <object-name>own_king_ky_drum_mhz_a</object-name>
+  <object-name>own_king_ky_drum_dot_a</object-name>
+  <object-name>own_king_ky_drum_quarter_a</object-name>
+  <object-name>own_king_ky_drum_mhz_b</object-name>
+  <object-name>own_king_ky_drum_dot_b</object-name>
+  <object-name>own_king_ky_drum_quarter_b</object-name>
+  <object-name>own_king_ky_lever_a</object-name>
+  <object-name>own_king_ky_outer_a</object-name>
+  <object-name>own_king_ky_inner_a</object-name>
+  <object-name>own_king_ky_lever_b</object-name>
+  <object-name>own_king_ky_outer_b</object-name>
+  <object-name>own_king_ky_inner_b</object-name>
+  <object-name>own_king_ky_vol</object-name>
+  <object-name>own_king_kr_drum_hun</object-name>
+  <object-name>own_king_kr_drum_ten</object-name>
+  <object-name>own_king_kr_drum_unit</object-name>
+  <object-name>own_king_kr_outer_a</object-name>
+  <object-name>own_king_kr_inner_a</object-name>
+  <object-name>own_king_kr_outer_b</object-name>
+  <object-name>own_king_kr_inner_b</object-name>
+  <object-name>own_king_kr_mode</object-name>
+  <object-name>own_king_kr_vol</object-name>
+  <condition><property>controls/equipment/king-radios</property></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_king_indicator</object-name>
+  <object-name>own_king_indicator_card</object-name>
+  <object-name>own_king_indicator_needle</object-name>
+  <object-name>own_king_ki_hdg</object-name>
+  <condition><and><property>controls/equipment/king-radios</property><not-equals><property>sim/model/wilga/panel/nav</property><value>turn</value></not-equals></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_radio_box_cabin</object-name>
+  <condition><not><property>controls/equipment/king-radios</property></not></condition>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_oil_lid</object-name>
+  <object-name>own_oil_lidskin</object-name>
+  <property>controls/ground/oil-hatch</property>
+  <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>1</ind><dep>100</dep></entry></interpolation>
+  <center><x-m>0.00000</x-m><y-m>0.04500</y-m><z-m>0.54619</z-m></center>
+  <axis><x>1.00000</x><y>0.00000</y><z>0.00000</z></axis>
+ </animation>
+ <animation>
+  <type>translate</type>
+  <object-name>own_oil_stick</object-name>
+  <object-name>own_oil_wet0</object-name>
+  <object-name>own_oil_wet1</object-name>
+  <object-name>own_oil_wet2</object-name>
+  <object-name>own_oil_wet3</object-name>
+  <object-name>own_oil_wet4</object-name>
+  <object-name>own_oil_wet5</object-name>
+  <object-name>own_oil_wet6</object-name>
+  <object-name>own_oil_wet7</object-name>
+  <object-name>own_oil_wet8</object-name>
+  <object-name>own_oil_wet9</object-name>
+  <object-name>own_oil_wet10</object-name>
+  <object-name>own_oil_wet11</object-name>
+  <object-name>own_oil_wet12</object-name>
+  <object-name>own_oil_wet13</object-name>
+  <object-name>own_oil_wet14</object-name>
+  <object-name>own_oil_wet15</object-name>
+  <object-name>own_oil_wet16</object-name>
+  <object-name>own_oil_wet17</object-name>
+  <object-name>own_oil_wet18</object-name>
+  <object-name>own_oil_wet19</object-name>
+  <object-name>own_oil_wet20</object-name>
+  <object-name>own_oil_wet21</object-name>
+  <object-name>own_oil_wet22</object-name>
+  <object-name>own_oil_wet23</object-name>
+  <object-name>own_oil_wet24</object-name>
+  <property>controls/ground/oil-stick</property>
+  <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0.3</dep></entry></interpolation>
+  <axis><x>0.00000</x><y>0.00000</y><z>1.00000</z></axis>
+ </animation>
+ <animation>
+  <type>translate</type>
+  <object-name>own_oil_cap</object-name>
+  <property>controls/ground/oil-cap</property>
+  <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.4</ind><dep>0.004</dep></entry><entry><ind>0.62</ind><dep>0.125</dep></entry><entry><ind>0.85</ind><dep>0.125</dep></entry><entry><ind>1</ind><dep>0.0226</dep></entry></interpolation>
+  <axis><x>0.00000</x><y>0.00000</y><z>1.00000</z></axis>
+ </animation>
+ <animation>
+  <type>translate</type>
+  <object-name>own_oil_cap</object-name>
+  <property>controls/ground/oil-cap</property>
+  <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.58</ind><dep>0</dep></entry><entry><ind>0.88</ind><dep>0.1324</dep></entry><entry><ind>1</ind><dep>0.1324</dep></entry></interpolation>
+  <axis><x>-0.07554</x><y>0.99714</y><z>0.00000</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_oil_cap</object-name>
+  <property>controls/ground/oil-cap</property>
+  <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.6</ind><dep>0</dep></entry><entry><ind>1</ind><dep>-24.67</dep></entry></interpolation>
+  <center><x-m>1.04000</x-m><y-m>0.18600</y-m><z-m>0.47650</z-m></center>
+  <axis><x>1.00000</x><y>0.00000</y><z>0.00000</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_oil_cap</object-name>
+  <property>controls/ground/oil-cap</property>
+  <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.4</ind><dep>220</dep></entry><entry><ind>1</ind><dep>220</dep></entry></interpolation>
+  <center><x-m>1.04000</x-m><y-m>0.18600</y-m><z-m>0.00000</z-m></center>
+  <axis><x>0.00000</x><y>0.00000</y><z>1.00000</z></axis>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_bay</object-name>
+  <object-name>own_oil_pour</object-name>
+  <object-name>own_oil_cap</object-name>
+  <object-name>own_oil_stick</object-name>
+  <object-name>own_oil_wet0</object-name>
+  <condition><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet1</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>4.25</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet2</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>4.75</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet3</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>5.25</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet4</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>5.75</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet5</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>6.25</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet6</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>6.75</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet7</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>7.25</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet8</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>7.75</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet9</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>8.25</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet10</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>8.75</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet11</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>9.25</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet12</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>9.75</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet13</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>10.25</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet14</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>10.75</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet15</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>11.25</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet16</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>11.75</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet17</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>12.25</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet18</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>12.75</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet19</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>13.25</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet20</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>13.75</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet21</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>14.25</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet22</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>14.75</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet23</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>15.25</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_oil_wet24</object-name>
+  <condition><and><greater-than><property>controls/ground/oil-hatch</property><value>0.01</value></greater-than><greater-than><property>controls/ground/oil-wet-l</property><value>15.75</value></greater-than></and></condition>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_catch_doorin_p</object-name>
+  <object-name>own_catch_lever_p</object-name>
+  <property>sim/model/wilga/door-p</property>
+  <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>1</ind><dep>-92.5</dep></entry></interpolation>
+  <center><x-m>2.42922</x-m><y-m>-0.59762</y-m><z-m>0.83727</z-m></center>
+  <axis><x>0.96287</x><y>0.02530</y><z>-0.26877</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_catch_lever_p</object-name>
+  <property>sim/model/wilga/door-p</property>
+  <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.8</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>24</dep></entry><entry><ind>0.985</ind><dep>24</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+  <center><x-m>2.19210</x-m><y-m>-0.59321</y-m><z-m>0.09016</z-m></center>
+  <axis><x>0.05392</x><y>-0.01105</y><z>0.99848</z></axis>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_catch_lever_p</object-name>
+  <action><button>0</button><repeatable>false</repeatable><binding><command>nasal</command><script>outside.acts.doorLeft();</script></binding></action>
+  <hovered><binding><command>update-hover</command></binding></hovered>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_catch_doorin_s</object-name>
+  <object-name>own_catch_lever_s</object-name>
+  <property>sim/model/wilga/door-s</property>
+  <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>1</ind><dep>92.5</dep></entry></interpolation>
+  <center><x-m>2.42922</x-m><y-m>0.59762</y-m><z-m>0.83727</z-m></center>
+  <axis><x>0.96287</x><y>-0.02530</y><z>-0.26877</z></axis>
+ </animation>
+ <animation>
+  <type>rotate</type>
+  <object-name>own_catch_lever_s</object-name>
+  <property>sim/model/wilga/door-s</property>
+  <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.8</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>-24</dep></entry><entry><ind>0.985</ind><dep>-24</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+  <center><x-m>2.32210</x-m><y-m>0.59276</y-m><z-m>0.09014</z-m></center>
+  <axis><x>0.05392</x><y>-0.00888</y><z>0.99851</z></axis>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_catch_lever_s</object-name>
+  <action><button>0</button><repeatable>false</repeatable><binding><command>nasal</command><script>outside.acts.doorRight();</script></binding></action>
+  <hovered><binding><command>update-hover</command></binding></hovered>
+ </animation>
+ <animation>
+  <type>select</type>
+  <object-name>own_catch_doorin_s</object-name>
+  <object-name>own_catch_lever_s</object-name>
+  <object-name>own_catch_rod_s</object-name>
+  <condition><property>sim/model/wilga/options/door-right</property></condition>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_oil_lid</object-name>
+  <object-name>own_oil_lidskin</object-name>
+  <action><button>0</button><repeatable>false</repeatable><binding><condition><and><not><property>sim/current-view/internal</property></not><not><property>controls/ground/canvas</property></not></and></condition><command>nasal</command><script>outside.acts.oilHatch();</script></binding></action>
+  <hovered><binding><condition><and><not><property>sim/current-view/internal</property></not><not><property>controls/ground/canvas</property></not></and></condition><command>update-hover</command></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_oil_stick</object-name>
+  <object-name>own_oil_wet0</object-name>
+  <object-name>own_oil_wet1</object-name>
+  <object-name>own_oil_wet2</object-name>
+  <object-name>own_oil_wet3</object-name>
+  <object-name>own_oil_wet4</object-name>
+  <object-name>own_oil_wet5</object-name>
+  <object-name>own_oil_wet6</object-name>
+  <object-name>own_oil_wet7</object-name>
+  <object-name>own_oil_wet8</object-name>
+  <object-name>own_oil_wet9</object-name>
+  <object-name>own_oil_wet10</object-name>
+  <object-name>own_oil_wet11</object-name>
+  <object-name>own_oil_wet12</object-name>
+  <object-name>own_oil_wet13</object-name>
+  <object-name>own_oil_wet14</object-name>
+  <object-name>own_oil_wet15</object-name>
+  <object-name>own_oil_wet16</object-name>
+  <object-name>own_oil_wet17</object-name>
+  <object-name>own_oil_wet18</object-name>
+  <object-name>own_oil_wet19</object-name>
+  <object-name>own_oil_wet20</object-name>
+  <object-name>own_oil_wet21</object-name>
+  <object-name>own_oil_wet22</object-name>
+  <object-name>own_oil_wet23</object-name>
+  <object-name>own_oil_wet24</object-name>
+  <action><button>0</button><repeatable>false</repeatable><binding><condition><and><not><property>sim/current-view/internal</property></not><not><property>controls/ground/canvas</property></not><greater-than><property>controls/ground/oil-hatch</property><value>0.9</value></greater-than></and></condition><command>nasal</command><script>outside.acts.oilStick();</script></binding></action>
+  <hovered><binding><condition><and><not><property>sim/current-view/internal</property></not><not><property>controls/ground/canvas</property></not><greater-than><property>controls/ground/oil-hatch</property><value>0.9</value></greater-than></and></condition><command>set-tooltip</command><tooltip-id>wilga-oilStick</tooltip-id><label>%s</label><mapping>nasal</mapping><script>return outside.hint("oilStick");</script><property>controls/ground/chocks</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_oil_cap</object-name>
+  <action><button>0</button><repeatable>false</repeatable><binding><condition><and><not><property>sim/current-view/internal</property></not><not><property>controls/ground/canvas</property></not><greater-than><property>controls/ground/oil-hatch</property><value>0.9</value></greater-than></and></condition><command>nasal</command><script>outside.acts.oilCap();</script></binding></action>
+  <hovered><binding><condition><and><not><property>sim/current-view/internal</property></not><not><property>controls/ground/canvas</property></not><greater-than><property>controls/ground/oil-hatch</property><value>0.9</value></greater-than></and></condition><command>set-tooltip</command><tooltip-id>wilga-oilCap</tooltip-id><label>%s</label><mapping>nasal</mapping><script>return outside.hint("oilCap");</script><property>controls/ground/chocks</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pick</type>
+  <object-name>own_oil_pour</object-name>
+  <action><button>0</button><repeatable>false</repeatable><binding><condition><and><not><property>sim/current-view/internal</property></not><not><property>controls/ground/canvas</property></not><greater-than><property>controls/ground/oil-hatch</property><value>0.9</value></greater-than></and></condition><command>nasal</command><script>outside.acts.oilPour();</script></binding></action>
+  <hovered><binding><condition><and><not><property>sim/current-view/internal</property></not><not><property>controls/ground/canvas</property></not><greater-than><property>controls/ground/oil-hatch</property><value>0.9</value></greater-than></and></condition><command>set-tooltip</command><tooltip-id>wilga-oilPour</tooltip-id><label>%s</label><mapping>nasal</mapping><script>return outside.hint("oilPour");</script><property>controls/ground/chocks</property></binding></hovered>
+ </animation>
+ <animation>
+  <type>pbr</type>
+  <object-name>own_catch_doorin_p</object-name>
+  <object-name>own_catch_doorin_s</object-name>
+  <object-name>own_catch_lever_p</object-name>
+  <object-name>own_catch_lever_s</object-name>
+  <emissive-factor><red><property>systems/lights/cabin-glow</property><scale>1</scale></red><green><property>systems/lights/cabin-glow</property><scale>0.86</scale></green><blue><property>systems/lights/cabin-glow</property><scale>0.62</scale></blue></emissive-factor>
+ </animation>
+ <animation>
   <type>pbr</type>
   <object-name>body_over</object-name>
   <object-name>body_panel</object-name>
@@ -4981,7 +5726,9 @@
   <object-name>over_sw_r4_cabin</object-name>
   <object-name>over_sw_r5_cabin</object-name>
   <object-name>over_sw_r6_cabin</object-name>
+  <object-name>over_sw_r7_cabin</object-name>
   <object-name>over_va240_amp_cabin</object-name>
+  <object-name>own_radio_box_cabin</object-name>
   <object-name>panel_alt_alt_pl_cabin</object-name>
   <object-name>panel_alt_alt_ru_cabin</object-name>
   <object-name>panel_asi_asi_pl_cabin</object-name>
